@@ -19,7 +19,7 @@ export namespace SekaiShushuDomain {
   export type PropertyKeys = 'canonicalCode' | 'domainId';
 
   export interface Links {
-    readonly networkAwaiAppContactsDomainItems: ContactIdentity.ObjectSet;
+    readonly networkAwaiAppRenrakusakiDomainItems: ContactIdentity.ObjectSet;
   }
 
   export interface Props {
@@ -76,7 +76,7 @@ export interface SekaiShushuDomain extends $ObjectTypeDefinition {
     interfaceMap: {};
     inverseInterfaceMap: {};
     links: {
-      networkAwaiAppContactsDomainItems: $ObjectMetadata.Link<ContactIdentity, true>;
+      networkAwaiAppRenrakusakiDomainItems: $ObjectMetadata.Link<ContactIdentity, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'domainId';

@@ -19,7 +19,7 @@ export namespace RepositoryAnchor {
   export type PropertyKeys = 'org' | 'repoId' | 'verificationState';
 
   export interface Links {
-    readonly networkAwaiAppContactsGovernedRecords: ContactIdentity.ObjectSet;
+    readonly networkAwaiAppRenrakusakiGovernedRecords: ContactIdentity.ObjectSet;
   }
 
   export interface Props {
@@ -82,7 +82,7 @@ export interface RepositoryAnchor extends $ObjectTypeDefinition {
     interfaceMap: {};
     inverseInterfaceMap: {};
     links: {
-      networkAwaiAppContactsGovernedRecords: $ObjectMetadata.Link<ContactIdentity, true>;
+      networkAwaiAppRenrakusakiGovernedRecords: $ObjectMetadata.Link<ContactIdentity, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'repoId';

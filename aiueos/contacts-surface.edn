@@ -1,4 +1,4 @@
-;; app-contacts — itonami（dapp）の aiueos アプリ記述子（notes.edn 形）。
+;; app-renrakusaki — itonami（dapp）の aiueos アプリ記述子（notes.edn 形）。
 ;; 判定コアは aiueos/contacts_surface.cljk（appview 面宣言の整合判定）。
 ;; 正本は appview/contacts-mcp-component/cljs/src/contacts/app.cljk（default-db）。
 ;; pure（:effects #{}）。

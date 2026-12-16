@@ -1,12 +1,12 @@
 <!-- Auto-generated from osdk/ontology.mts + osdk/ontology.oac.kotoba. Do not hand-edit. -->
-# network-awai/app-contacts — Palantir OSDK & Kotoba OaC
+# network-awai/app-renrakusaki — Palantir OSDK & Kotoba OaC
 
-- **Ontology RID**: `ri.ontology.main.ontology.network-awai-app-contacts-v1`
+- **Ontology RID**: `ri.ontology.main.ontology.network-awai-app-renrakusaki-v1`
 - **Display Name**: App Contacts Network Ontology
 - **Verification State**: `hypothesis`
 - **Canonical Interface**: `gov.DomainGovernedArtifact` (zero local interface duplication)
 - **Canonical Parent Target**: `oac.SekaiShushuDomain`
-- **Cross-Ontology Links (2)**: `networkAwaiAppContactsToRepositoryAnchor` -> `gov.RepositoryAnchor`, `networkAwaiAppContactsToCanonicalParent` -> `oac.SekaiShushuDomain`
+- **Cross-Ontology Links (2)**: `networkAwaiAppRenrakusakiToRepositoryAnchor` -> `gov.RepositoryAnchor`, `networkAwaiAppRenrakusakiToCanonicalParent` -> `oac.SekaiShushuDomain`
 - **Indexed Markdown Artifacts**: 1 (`osdk/docs-manifest.oac.kotoba`)
 
 ## Local ObjectTypes (6)

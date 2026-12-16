@@ -1,11 +1,11 @@
-# app-contacts（面宣言）— itonami（dapp）上の分散型設計
+# app-renrakusaki（面宣言）— itonami（dapp）上の分散型設計
 
 状態: 第 1 スライス実装（2026-10-20）。正本はこの文書。
 追跡: Linear JUN-128（親 JUN-116）。
 
 ## 位置づけ
 
-app-contacts は appview の面（contacts-mcp-component）—— 現状は**自己宣言の
+app-renrakusaki は appview の面（contacts-mcp-component）—— 現状は**自己宣言の
 情報ページのみ**（SvelteKit scaffold の忠実な port。contacts 機能は元から
 無い。route-count 0）。backend dispatcher（app.ts）と未配線の xrpc-proxy が
 別に存在する。ここでの判定コアは「面が宣言するメタデータの整合」。

@@ -376,13 +376,13 @@ export const linkMigrationEventAffectsSurfaceArtifact = defineLink({
 });
 
 export const linkToRepositoryAnchor = defineLink({
-  apiName: "networkAwaiAppContactsToRepositoryAnchor",
+  apiName: "networkAwaiAppRenrakusakiToRepositoryAnchor",
   one: {
     object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "networkAwaiAppContactsGovernedRecords",
-      displayName: "networkAwaiAppContactsGovernedRecords",
-      pluralDisplayName: "networkAwaiAppContactsGovernedRecords",
+      apiName: "networkAwaiAppRenrakusakiGovernedRecords",
+      displayName: "networkAwaiAppRenrakusakiGovernedRecords",
+      pluralDisplayName: "networkAwaiAppRenrakusakiGovernedRecords",
       visibility: "NORMAL",
     },
   },
@@ -399,13 +399,13 @@ export const linkToRepositoryAnchor = defineLink({
 });
 
 export const linkToCanonicalParent = defineLink({
-  apiName: "networkAwaiAppContactsToCanonicalParent",
+  apiName: "networkAwaiAppRenrakusakiToCanonicalParent",
   one: {
     object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "networkAwaiAppContactsDomainItems",
-      displayName: "networkAwaiAppContactsDomainItems",
-      pluralDisplayName: "networkAwaiAppContactsDomainItems",
+      apiName: "networkAwaiAppRenrakusakiDomainItems",
+      displayName: "networkAwaiAppRenrakusakiDomainItems",
+      pluralDisplayName: "networkAwaiAppRenrakusakiDomainItems",
       visibility: "NORMAL",
     },
   },

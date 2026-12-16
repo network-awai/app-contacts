@@ -1069,7 +1069,7 @@
           "cardinality": "ONE",
           "displayName": "repositoryAnchor",
           "foreignKeyPropertyApiName": "repositoryAnchorId",
-          "linkTypeRid": "ri.gov.RepositoryAnchor.network-awai-app-contacts-to-repository-anchor.ContactIdentity",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.network-awai-app-renrakusaki-to-repository-anchor.ContactIdentity",
           "objectTypeApiName": "gov.RepositoryAnchor",
           "status": "ACTIVE"
         },
@@ -1078,7 +1078,7 @@
           "cardinality": "ONE",
           "displayName": "canonicalDomain",
           "foreignKeyPropertyApiName": "canonicalTargetId",
-          "linkTypeRid": "ri.oac.SekaiShushuDomain.network-awai-app-contacts-to-canonical-parent.ContactIdentity",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.network-awai-app-renrakusaki-to-canonical-parent.ContactIdentity",
           "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
@@ -2378,10 +2378,10 @@
       "implementsInterfaces2": {},
       "linkTypes": [
         {
-          "apiName": "networkAwaiAppContactsGovernedRecords",
+          "apiName": "networkAwaiAppRenrakusakiGovernedRecords",
           "cardinality": "MANY",
-          "displayName": "networkAwaiAppContactsGovernedRecords",
-          "linkTypeRid": "ri.gov.RepositoryAnchor.network-awai-app-contacts-to-repository-anchor.ContactIdentity",
+          "displayName": "networkAwaiAppRenrakusakiGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.network-awai-app-renrakusaki-to-repository-anchor.ContactIdentity",
           "objectTypeApiName": "ContactIdentity",
           "status": "ACTIVE"
         }
@@ -2447,10 +2447,10 @@
       "implementsInterfaces2": {},
       "linkTypes": [
         {
-          "apiName": "networkAwaiAppContactsDomainItems",
+          "apiName": "networkAwaiAppRenrakusakiDomainItems",
           "cardinality": "MANY",
-          "displayName": "networkAwaiAppContactsDomainItems",
-          "linkTypeRid": "ri.oac.SekaiShushuDomain.network-awai-app-contacts-to-canonical-parent.ContactIdentity",
+          "displayName": "networkAwaiAppRenrakusakiDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.network-awai-app-renrakusaki-to-canonical-parent.ContactIdentity",
           "objectTypeApiName": "ContactIdentity",
           "status": "ACTIVE"
         }
@@ -2501,10 +2501,10 @@
     }
   },
   "ontology": {
-    "apiName": "networkAwaiAppContacts",
-    "description": "Ontology for the network-awai/app-contacts repository governing contact identities, follow relationships, MCP components, surface artifacts, migration events, and publication records within a Palantir",
+    "apiName": "networkAwaiAppRenrakusaki",
+    "description": "Ontology for the network-awai/app-renrakusaki repository governing contact identities, follow relationships, MCP components, surface artifacts, migration events, and publication records within a Palantir",
     "displayName": "App Contacts Network Ontology",
-    "rid": "ri.ontology.main.ontology.network-awai-app-contacts-v1"
+    "rid": "ri.ontology.main.ontology.network-awai-app-renrakusaki-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
