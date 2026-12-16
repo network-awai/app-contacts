@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PublicationRecord } from './PublicationRecord.js';
 import type { McpComponent } from './McpComponent.js';
+import type { PublicationRecord } from './PublicationRecord.js';
 import type { MigrationEvent } from './MigrationEvent.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,25 +19,36 @@ import type {
 
 export namespace SurfaceArtifact {
   export type PropertyKeys =
+    | 'artifactId'
     | 'artifactPath'
-    | 'buildVersion'
-    | 'compiledAt'
+    | 'artifactSizeBytes'
+    | 'buildTimestamp'
+    | 'canonicalTargetId'
+    | 'componentId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
+    | 'eventId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isPublished'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly hostingComponent: $SingleLinkAccessor<McpComponent>;
     readonly publicationRecords: PublicationRecord.ObjectSet;
-    readonly servingComponent: $SingleLinkAccessor<McpComponent>;
-    readonly sourceMigration: $SingleLinkAccessor<MigrationEvent>;
+    readonly triggeringEvent: $SingleLinkAccessor<MigrationEvent>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ArtifactId'
+     */
+    readonly artifactId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -47,15 +58,27 @@ export namespace SurfaceArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'BuildVersion'
+     *   display name: 'ArtifactSizeBytes'
      */
-    readonly buildVersion: $PropType['string'] | undefined;
+    readonly artifactSizeBytes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CompiledAt'
+     *   display name: 'BuildTimestamp'
      */
-    readonly compiledAt: $PropType['timestamp'] | undefined;
+    readonly buildTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ComponentId'
+     */
+    readonly componentId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -71,9 +94,9 @@ export namespace SurfaceArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EventId'
      */
-    readonly entityId: $PropType['string'];
+    readonly eventId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,6 +115,18 @@ export namespace SurfaceArtifact {
      *   display name: 'IsPublished'
      */
     readonly isPublished: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -125,16 +160,16 @@ export interface SurfaceArtifact extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SurfaceArtifact';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'artifactId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SurfaceArtifact.ObjectSet;
     props: SurfaceArtifact.Props;
     linksType: SurfaceArtifact.Links;
     strictProps: SurfaceArtifact.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'artifactId';
     apiName: 'SurfaceArtifact';
-    description: 'A compiled WASM or EDN surface definition used to render the contacts UI within the AWAI platform.';
+    description: 'A compiled or published artifact representing the contacts surface, including WASM modules and EDN surface definitions.';
     displayName: 'Surface Artifact';
     icon: {
       type: 'blueprint';
@@ -143,20 +178,26 @@ export interface SurfaceArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      hostingComponent: $ObjectMetadata.Link<McpComponent, false>;
       publicationRecords: $ObjectMetadata.Link<PublicationRecord, true>;
-      servingComponent: $ObjectMetadata.Link<McpComponent, false>;
-      sourceMigration: $ObjectMetadata.Link<MigrationEvent, false>;
+      triggeringEvent: $ObjectMetadata.Link<MigrationEvent, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'artifactId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ArtifactId'
+       */
+      artifactId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,15 +207,27 @@ export interface SurfaceArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BuildVersion'
+       *   display name: 'ArtifactSizeBytes'
        */
-      buildVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      artifactSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CompiledAt'
+       *   display name: 'BuildTimestamp'
        */
-      compiledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      buildTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ComponentId'
+       */
+      componentId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,9 +243,9 @@ export interface SurfaceArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EventId'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      eventId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,6 +267,18 @@ export interface SurfaceArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -226,7 +291,7 @@ export interface SurfaceArtifact extends $ObjectTypeDefinition {
     };
     rid: 'ri.SurfaceArtifact';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'artifactId';
     type: 'object';
     visibility: undefined;
   };
@@ -236,7 +301,7 @@ export const SurfaceArtifact = {
   type: 'object',
   apiName: 'SurfaceArtifact',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'artifactId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SurfaceArtifact',

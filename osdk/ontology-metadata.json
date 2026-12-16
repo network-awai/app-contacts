@@ -2,7 +2,7 @@
   "actionTypes": {
     "deploy-mcp-component": {
       "apiName": "deploy-mcp-component",
-      "description": "Updates the proxy endpoint and increments the deployment timestamp for an MCP component.",
+      "description": "Deploys a new MCP component to the contacts surface environment, validating the component digest and setting egress posture.",
       "displayName": "Deploy MCP Component",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "componentId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ComponentId",
+          "required": true,
+          "typeClasses": []
+        },
         "componentName": {
           "dataType": {
             "type": "string"
@@ -29,21 +47,21 @@
           "required": true,
           "typeClasses": []
         },
+        "deploymentTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DeploymentTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -109,31 +127,31 @@
             }
           }
         },
-        "lastDeployedAt": {
+        "isDeployed": {
           "dataType": {
-            "type": "timestamp"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "LastDeployedAt",
-          "required": false,
+          "displayName": "IsDeployed",
+          "required": true,
           "typeClasses": []
         },
-        "proxyEndpoint": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProxyEndpoint",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "requestCount": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RequestCount",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -160,7 +178,7 @@
     },
     "execute-migration-event": {
       "apiName": "execute-migration-event",
-      "description": "Records the execution of a migration script against the contacts ontology for the specified wave.",
+      "description": "Executes a migration event against the ontology, transitioning schema state according to the governed execution mode.",
       "displayName": "Execute Migration Event",
       "operations": [
         {
@@ -169,6 +187,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -187,12 +214,12 @@
           "required": true,
           "typeClasses": []
         },
-        "entityId": {
+        "eventId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EntityId",
+          "displayName": "EventId",
           "required": true,
           "typeClasses": []
         },
@@ -202,7 +229,7 @@
           },
           "description": "",
           "displayName": "ExecutedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "executionMode": {
@@ -267,12 +294,12 @@
             }
           }
         },
-        "isReversible": {
+        "isExecuted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsReversible",
+          "displayName": "IsExecuted",
           "required": true,
           "typeClasses": []
         },
@@ -283,6 +310,24 @@
           "description": "",
           "displayName": "MigrationScript",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -302,15 +347,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "waveNumber": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "WaveNumber",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.execute-migration-event",
@@ -318,7 +354,7 @@
     },
     "publish-surface-artifact": {
       "apiName": "publish-surface-artifact",
-      "description": "Marks a SurfaceArtifact as published and triggers creation of a linked PublicationRecord.",
+      "description": "Publishes a compiled surface artifact to the target environment, creating an associated publication record.",
       "displayName": "Publish Surface Artifact",
       "operations": [
         {
@@ -327,6 +363,15 @@
         }
       ],
       "parameters": {
+        "artifactId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ArtifactId",
+          "required": true,
+          "typeClasses": []
+        },
         "artifactPath": {
           "dataType": {
             "type": "string"
@@ -336,21 +381,39 @@
           "required": true,
           "typeClasses": []
         },
-        "buildVersion": {
+        "artifactSizeBytes": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "BuildVersion",
-          "required": true,
+          "displayName": "ArtifactSizeBytes",
+          "required": false,
           "typeClasses": []
         },
-        "compiledAt": {
+        "buildTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "CompiledAt",
+          "displayName": "BuildTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "componentId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ComponentId",
           "required": false,
           "typeClasses": []
         },
@@ -372,13 +435,13 @@
           "required": true,
           "typeClasses": []
         },
-        "entityId": {
+        "eventId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EntityId",
-          "required": true,
+          "displayName": "EventId",
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -452,6 +515,24 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -476,7 +557,7 @@
     },
     "register-contact-identity": {
       "apiName": "register-contact-identity",
-      "description": "Creates a new ContactIdentity record with handle, DID, and initial verification state.",
+      "description": "Registers a new contact identity in the network with a unique handle, setting initial trust score and activation status.",
       "displayName": "Register Contact Identity",
       "operations": [
         {
@@ -485,21 +566,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "did": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Did",
           "required": true,
           "typeClasses": []
         },
@@ -592,12 +673,48 @@
           "required": true,
           "typeClasses": []
         },
-        "registeredAt": {
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registrationTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RegisteredAt",
+          "displayName": "RegistrationTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "trustScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TrustScore",
           "required": false,
           "typeClasses": []
         },
@@ -618,15 +735,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "verificationStatus": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "VerificationStatus",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.register-contact-identity",
@@ -634,7 +742,7 @@
     },
     "revoke-follow-relationship": {
       "apiName": "revoke-follow-relationship",
-      "description": "Sets the isActive property to false on a FollowRelationship, removing the social connection.",
+      "description": "Revokes an existing follow relationship between two contact identities, recording the revocation timestamp.",
       "displayName": "Revoke Follow Relationship",
       "operations": [
         {
@@ -643,6 +751,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -667,6 +784,15 @@
           },
           "description": "",
           "displayName": "EntityId",
+          "required": false,
+          "typeClasses": []
+        },
+        "establishedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EstablishedAt",
           "required": true,
           "typeClasses": []
         },
@@ -696,15 +822,6 @@
               }
             }
           }
-        },
-        "followCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "FollowCount",
-          "required": true,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -741,21 +858,66 @@
             }
           }
         },
-        "isActive": {
+        "isRevoked": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
-          "required": true,
+          "displayName": "IsRevoked",
+          "required": false,
           "typeClasses": []
         },
-        "statusLabel": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StatusLabel",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "relationshipId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RelationshipId",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "revokedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RevokedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceIdentityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceIdentityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "targetIdentityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetIdentityId",
           "required": true,
           "typeClasses": []
         },
@@ -784,117 +946,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for network-awai/app-contacts under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ContactIdentity": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -906,16 +1060,26 @@
           "apiName": "followRelationships",
           "cardinality": "MANY",
           "displayName": "followRelationships",
-          "linkTypeRid": "ri.ContactIdentity.identity-follows.FollowRelationship",
+          "linkTypeRid": "ri.ContactIdentity.contact-identity-has-follow-relationship.FollowRelationship",
           "objectTypeApiName": "FollowRelationship",
           "status": "ACTIVE"
         },
         {
-          "apiName": "ownedComponents",
-          "cardinality": "MANY",
-          "displayName": "ownedComponents",
-          "linkTypeRid": "ri.ContactIdentity.identity-has-component.McpComponent",
-          "objectTypeApiName": "McpComponent",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.network-awai-app-contacts-to-repository-anchor.ContactIdentity",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.network-awai-app-contacts-to-canonical-parent.ContactIdentity",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -923,7 +1087,7 @@
         "aliases": [],
         "apiName": "ContactIdentity",
         "datasources": [],
-        "description": "Represents a user identity record in the AT Protocol contacts network, including handle, DID, and verification state.",
+        "description": "A registered identity within the contacts network, representing a user or agent that participates in follow relationships and surface interactions.",
         "displayName": "Contact Identity",
         "icon": {
           "color": "#2D72D2",
@@ -933,24 +1097,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.ContactIdentity.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ContactIdentity.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "did": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "Did",
-            "rid": "ri.ContactIdentity.did",
+            "displayName": "CreatedAt",
+            "rid": "ri.ContactIdentity.createdAt",
             "status": {
               "type": "active"
             },
@@ -1017,12 +1181,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registeredAt": {
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.ContactIdentity.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ContactIdentity.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RegisteredAt",
-            "rid": "ri.ContactIdentity.registeredAt",
+            "displayName": "RegistrationTimestamp",
+            "rid": "ri.ContactIdentity.registrationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ContactIdentity.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "trustScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TrustScore",
+            "rid": "ri.ContactIdentity.trustScore",
             "status": {
               "type": "active"
             },
@@ -1052,18 +1264,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verificationStatus": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "VerificationStatus",
-            "rid": "ri.ContactIdentity.verificationStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.ContactIdentity",
@@ -1075,7 +1275,7 @@
     "FollowRelationship": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1088,7 +1288,7 @@
           "cardinality": "ONE",
           "displayName": "sourceIdentity",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ContactIdentity.identity-follows.FollowRelationship",
+          "linkTypeRid": "ri.ContactIdentity.contact-identity-has-follow-relationship.FollowRelationship",
           "objectTypeApiName": "ContactIdentity",
           "status": "ACTIVE"
         }
@@ -1097,7 +1297,7 @@
         "aliases": [],
         "apiName": "FollowRelationship",
         "datasources": [],
-        "description": "A directed follow edge between two identities in the contacts graph, representing a social connection.",
+        "description": "A directed follow edge between two contact identities, governing visibility and interaction permissions within the contacts surface.",
         "displayName": "Follow Relationship",
         "icon": {
           "color": "#2D72D2",
@@ -1105,8 +1305,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "relationshipId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FollowRelationship.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1143,24 +1355,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "establishedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.FollowRelationship.executionMode",
+            "displayName": "EstablishedAt",
+            "rid": "ri.FollowRelationship.establishedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "followCount": {
+          "executionMode": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "FollowCount",
-            "rid": "ri.FollowRelationship.followCount",
+            "displayName": "ExecutionMode",
+            "rid": "ri.FollowRelationship.executionMode",
             "status": {
               "type": "active"
             },
@@ -1179,24 +1391,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isRevoked": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.FollowRelationship.isActive",
+            "displayName": "IsRevoked",
+            "rid": "ri.FollowRelationship.isRevoked",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "statusLabel": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StatusLabel",
-            "rid": "ri.FollowRelationship.statusLabel",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FollowRelationship.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "relationshipId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RelationshipId",
+            "rid": "ri.FollowRelationship.relationshipId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FollowRelationship.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "revokedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RevokedAt",
+            "rid": "ri.FollowRelationship.revokedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceIdentityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceIdentityId",
+            "rid": "ri.FollowRelationship.sourceIdentityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetIdentityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetIdentityId",
+            "rid": "ri.FollowRelationship.targetIdentityId",
             "status": {
               "type": "active"
             },
@@ -1230,14 +1502,14 @@
         },
         "rid": "ri.FollowRelationship",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "relationshipId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "McpComponent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1246,20 +1518,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "servedSurfaces",
+          "apiName": "surfaceArtifacts",
           "cardinality": "MANY",
-          "displayName": "servedSurfaces",
-          "linkTypeRid": "ri.McpComponent.mcp-serves-surface.SurfaceArtifact",
+          "displayName": "surfaceArtifacts",
+          "linkTypeRid": "ri.McpComponent.mcp-component-has-surface-artifact.SurfaceArtifact",
           "objectTypeApiName": "SurfaceArtifact",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "ownerIdentity",
-          "cardinality": "ONE",
-          "displayName": "ownerIdentity",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ContactIdentity.identity-has-component.McpComponent",
-          "objectTypeApiName": "ContactIdentity",
           "status": "ACTIVE"
         }
       ],
@@ -1267,7 +1530,7 @@
         "aliases": [],
         "apiName": "McpComponent",
         "datasources": [],
-        "description": "A Model Context Protocol component that exposes contacts data through an XRPC proxy interface.",
+        "description": "A Model Context Protocol component deployed within the contacts surface, providing tooling and agent capabilities.",
         "displayName": "MCP Component",
         "icon": {
           "color": "#2D72D2",
@@ -1275,8 +1538,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "componentId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.McpComponent.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "componentId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ComponentId",
+            "rid": "ri.McpComponent.componentId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "componentName": {
             "dataType": {
               "type": "string"
@@ -1301,24 +1588,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "egressPermitted": {
+          "deploymentTimestamp": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "EgressPermitted",
-            "rid": "ri.McpComponent.egressPermitted",
+            "displayName": "DeploymentTimestamp",
+            "rid": "ri.McpComponent.deploymentTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entityId": {
+          "egressPermitted": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "EntityId",
-            "rid": "ri.McpComponent.entityId",
+            "displayName": "EgressPermitted",
+            "rid": "ri.McpComponent.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1349,36 +1636,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastDeployedAt": {
+          "isDeployed": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "LastDeployedAt",
-            "rid": "ri.McpComponent.lastDeployedAt",
+            "displayName": "IsDeployed",
+            "rid": "ri.McpComponent.isDeployed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "proxyEndpoint": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProxyEndpoint",
-            "rid": "ri.McpComponent.proxyEndpoint",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.McpComponent.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requestCount": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "RequestCount",
-            "rid": "ri.McpComponent.requestCount",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.McpComponent.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1412,14 +1699,14 @@
         },
         "rid": "ri.McpComponent",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "componentId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "MigrationEvent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1428,10 +1715,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "affectedSurfaces",
+          "apiName": "affectedArtifacts",
           "cardinality": "MANY",
-          "displayName": "affectedSurfaces",
-          "linkTypeRid": "ri.MigrationEvent.migration-affects-surface.SurfaceArtifact",
+          "displayName": "affectedArtifacts",
+          "linkTypeRid": "ri.MigrationEvent.migration-event-affects-surface-artifact.SurfaceArtifact",
           "objectTypeApiName": "SurfaceArtifact",
           "status": "ACTIVE"
         }
@@ -1440,7 +1727,7 @@
         "aliases": [],
         "apiName": "MigrationEvent",
         "datasources": [],
-        "description": "A record of schema or data migration applied to the contacts ontology during a wave transition.",
+        "description": "A recorded event in the migration pipeline, tracking schema or data transitions between ontology versions.",
         "displayName": "Migration Event",
         "icon": {
           "color": "#2D72D2",
@@ -1448,8 +1735,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "eventId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MigrationEvent.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1474,12 +1773,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entityId": {
+          "eventId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EntityId",
-            "rid": "ri.MigrationEvent.entityId",
+            "displayName": "EventId",
+            "rid": "ri.MigrationEvent.eventId",
             "status": {
               "type": "active"
             },
@@ -1522,12 +1821,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isReversible": {
+          "isExecuted": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsReversible",
-            "rid": "ri.MigrationEvent.isReversible",
+            "displayName": "IsExecuted",
+            "rid": "ri.MigrationEvent.isExecuted",
             "status": {
               "type": "active"
             },
@@ -1540,6 +1839,30 @@
             },
             "displayName": "MigrationScript",
             "rid": "ri.MigrationEvent.migrationScript",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MigrationEvent.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MigrationEvent.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1569,30 +1892,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "waveNumber": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "WaveNumber",
-            "rid": "ri.MigrationEvent.waveNumber",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.MigrationEvent",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "eventId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "PublicationRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1601,11 +1912,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceSurface",
+          "apiName": "publishedArtifact",
           "cardinality": "ONE",
-          "displayName": "sourceSurface",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SurfaceArtifact.surface-has-publication.PublicationRecord",
+          "displayName": "publishedArtifact",
+          "foreignKeyPropertyApiName": "artifactId",
+          "linkTypeRid": "ri.SurfaceArtifact.surface-artifact-has-publication-record.PublicationRecord",
           "objectTypeApiName": "SurfaceArtifact",
           "status": "ACTIVE"
         }
@@ -1614,7 +1925,7 @@
         "aliases": [],
         "apiName": "PublicationRecord",
         "datasources": [],
-        "description": "Provenance metadata for a published surface artifact, including publication target and integrity hashes.",
+        "description": "A record tracking the publication of a surface artifact or MCP component to the contacts surface environment.",
         "displayName": "Publication Record",
         "icon": {
           "color": "#2D72D2",
@@ -1622,8 +1933,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "publicationId",
         "properties": {
+          "artifactId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ArtifactId",
+            "rid": "ri.PublicationRecord.artifactId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PublicationRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1642,18 +1977,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.PublicationRecord.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.PublicationRecord.entityId",
             "status": {
               "type": "active"
             },
@@ -1684,24 +2007,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "integrityHash": {
+          "isPublished": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "IntegrityHash",
-            "rid": "ri.PublicationRecord.integrityHash",
+            "displayName": "IsPublished",
+            "rid": "ri.PublicationRecord.isPublished",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publicationTarget": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PublicationTarget",
-            "rid": "ri.PublicationRecord.publicationTarget",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PublicationRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicationChannel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PublicationChannel",
+            "rid": "ri.PublicationRecord.publicationChannel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PublicationDigest",
+            "rid": "ri.PublicationRecord.publicationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PublicationId",
+            "rid": "ri.PublicationRecord.publicationId",
             "status": {
               "type": "active"
             },
@@ -1720,12 +2079,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "rollbackAvailable": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "RollbackAvailable",
-            "rid": "ri.PublicationRecord.rollbackAvailable",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PublicationRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1759,14 +2118,14 @@
         },
         "rid": "ri.PublicationRecord",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "publicationId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SurfaceArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1775,28 +2134,28 @@
       },
       "linkTypes": [
         {
-          "apiName": "publicationRecords",
-          "cardinality": "MANY",
-          "displayName": "publicationRecords",
-          "linkTypeRid": "ri.SurfaceArtifact.surface-has-publication.PublicationRecord",
-          "objectTypeApiName": "PublicationRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "servingComponent",
+          "apiName": "hostingComponent",
           "cardinality": "ONE",
-          "displayName": "servingComponent",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.McpComponent.mcp-serves-surface.SurfaceArtifact",
+          "displayName": "hostingComponent",
+          "foreignKeyPropertyApiName": "componentId",
+          "linkTypeRid": "ri.McpComponent.mcp-component-has-surface-artifact.SurfaceArtifact",
           "objectTypeApiName": "McpComponent",
           "status": "ACTIVE"
         },
         {
-          "apiName": "sourceMigration",
+          "apiName": "publicationRecords",
+          "cardinality": "MANY",
+          "displayName": "publicationRecords",
+          "linkTypeRid": "ri.SurfaceArtifact.surface-artifact-has-publication-record.PublicationRecord",
+          "objectTypeApiName": "PublicationRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "triggeringEvent",
           "cardinality": "ONE",
-          "displayName": "sourceMigration",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MigrationEvent.migration-affects-surface.SurfaceArtifact",
+          "displayName": "triggeringEvent",
+          "foreignKeyPropertyApiName": "eventId",
+          "linkTypeRid": "ri.MigrationEvent.migration-event-affects-surface-artifact.SurfaceArtifact",
           "objectTypeApiName": "MigrationEvent",
           "status": "ACTIVE"
         }
@@ -1805,7 +2164,7 @@
         "aliases": [],
         "apiName": "SurfaceArtifact",
         "datasources": [],
-        "description": "A compiled WASM or EDN surface definition used to render the contacts UI within the AWAI platform.",
+        "description": "A compiled or published artifact representing the contacts surface, including WASM modules and EDN surface definitions.",
         "displayName": "Surface Artifact",
         "icon": {
           "color": "#2D72D2",
@@ -1813,8 +2172,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "artifactId",
         "properties": {
+          "artifactId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ArtifactId",
+            "rid": "ri.SurfaceArtifact.artifactId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "artifactPath": {
             "dataType": {
               "type": "string"
@@ -1827,24 +2198,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "buildVersion": {
+          "artifactSizeBytes": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "BuildVersion",
-            "rid": "ri.SurfaceArtifact.buildVersion",
+            "displayName": "ArtifactSizeBytes",
+            "rid": "ri.SurfaceArtifact.artifactSizeBytes",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "compiledAt": {
+          "buildTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "CompiledAt",
-            "rid": "ri.SurfaceArtifact.compiledAt",
+            "displayName": "BuildTimestamp",
+            "rid": "ri.SurfaceArtifact.buildTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SurfaceArtifact.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "componentId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ComponentId",
+            "rid": "ri.SurfaceArtifact.componentId",
             "status": {
               "type": "active"
             },
@@ -1875,12 +2270,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entityId": {
+          "eventId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EntityId",
-            "rid": "ri.SurfaceArtifact.entityId",
+            "displayName": "EventId",
+            "rid": "ri.SurfaceArtifact.eventId",
             "status": {
               "type": "active"
             },
@@ -1923,6 +2318,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SurfaceArtifact.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SurfaceArtifact.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1950,57 +2369,179 @@
         },
         "rid": "ri.SurfaceArtifact",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "artifactId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "networkAwaiAppContactsGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "networkAwaiAppContactsGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.network-awai-app-contacts-to-repository-anchor.ContactIdentity",
+          "objectTypeApiName": "ContactIdentity",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "networkAwaiAppContactsDomainItems",
+          "cardinality": "MANY",
+          "displayName": "networkAwaiAppContactsDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.network-awai-app-contacts-to-canonical-parent.ContactIdentity",
+          "objectTypeApiName": "ContactIdentity",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiAppContacts",
-    "description": "Ontology for the AT Protocol contacts surface, covering identity records, follow graphs, surface artifacts, and publication provenance within the network-awai ecosystem.",
-    "displayName": "AWAI Contacts Network",
+    "description": "Ontology for the network-awai/app-contacts repository governing contact identities, follow relationships, MCP components, surface artifacts, migration events, and publication records within a Palantir",
+    "displayName": "App Contacts Network Ontology",
     "rid": "ri.ontology.main.ontology.network-awai-app-contacts-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

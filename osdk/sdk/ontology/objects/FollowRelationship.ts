@@ -17,14 +17,20 @@ import type {
 
 export namespace FollowRelationship {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'establishedAt'
     | 'executionMode'
-    | 'followCount'
     | 'governanceStatus'
-    | 'isActive'
-    | 'statusLabel'
+    | 'isRevoked'
+    | 'ontologyVerificationState'
+    | 'relationshipId'
+    | 'repositoryAnchorId'
+    | 'revokedAt'
+    | 'sourceIdentityId'
+    | 'targetIdentityId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -33,6 +39,12 @@ export namespace FollowRelationship {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,7 +62,13 @@ export namespace FollowRelationship {
      *
      *   display name: 'EntityId'
      */
-    readonly entityId: $PropType['string'];
+    readonly entityId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EstablishedAt'
+     */
+    readonly establishedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -60,27 +78,51 @@ export namespace FollowRelationship {
     /**
      *   property status: active
      *
-     *   display name: 'FollowCount'
-     */
-    readonly followCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsRevoked'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isRevoked: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatusLabel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly statusLabel: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RelationshipId'
+     */
+    readonly relationshipId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RevokedAt'
+     */
+    readonly revokedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceIdentityId'
+     */
+    readonly sourceIdentityId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetIdentityId'
+     */
+    readonly targetIdentityId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,16 +156,16 @@ export interface FollowRelationship extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'FollowRelationship';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'relationshipId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: FollowRelationship.ObjectSet;
     props: FollowRelationship.Props;
     linksType: FollowRelationship.Links;
     strictProps: FollowRelationship.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'relationshipId';
     apiName: 'FollowRelationship';
-    description: 'A directed follow edge between two identities in the contacts graph, representing a social connection.';
+    description: 'A directed follow edge between two contact identities, governing visibility and interaction permissions within the contacts surface.';
     displayName: 'Follow Relationship';
     icon: {
       type: 'blueprint';
@@ -132,18 +174,24 @@ export interface FollowRelationship extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       sourceIdentity: $ObjectMetadata.Link<ContactIdentity, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'relationshipId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -161,7 +209,13 @@ export interface FollowRelationship extends $ObjectTypeDefinition {
        *
        *   display name: 'EntityId'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EstablishedAt'
+       */
+      establishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -171,27 +225,51 @@ export interface FollowRelationship extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FollowCount'
-       */
-      followCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsRevoked'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isRevoked: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatusLabel'
+       *   display name: 'OntologyVerificationState'
        */
-      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RelationshipId'
+       */
+      relationshipId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RevokedAt'
+       */
+      revokedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceIdentityId'
+       */
+      sourceIdentityId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetIdentityId'
+       */
+      targetIdentityId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,7 +285,7 @@ export interface FollowRelationship extends $ObjectTypeDefinition {
     };
     rid: 'ri.FollowRelationship';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'relationshipId';
     type: 'object';
     visibility: undefined;
   };
@@ -217,7 +295,7 @@ export const FollowRelationship = {
   type: 'object',
   apiName: 'FollowRelationship',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'relationshipId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.FollowRelationship',

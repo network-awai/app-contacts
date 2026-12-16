@@ -1,0 +1,18 @@
+; Markdown Documentation OaC Manifest for network-awai/app-contacts
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology network.awai.networkawaiappcontacts.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "network-awai/app-contacts")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 1)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "docs/contacts-surface-aiueos-dapp.md")
+    (:md/role :doc)
+    (:md/bytes 2302)
+    (:md/sha256 "a5480c1deea06e850b6431ad5cd511a2869b30908713ac832e1131509f01abf9"))
+
+)

@@ -2,115 +2,130 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology network.awai.networkawaicontacts.ontology
+(ontology network.awai.networkawaiappcontacts.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "network-awai/app-contacts")
-  (:iri-base "https://itonami.cloud/ns/network-awai-contacts#")
+  (:iri-base "https://itonami.cloud/ns/network-awai-app-contacts#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :network-awai-contacts/ContactIdentity
+  (class :network-awai-app-contacts/ContactIdentity
     (:extends [:kotoba/Resource])
-    (:implements [:network-awai-contacts/DomainGovernedArtifact])
-    (:primary-key :network-awai-contacts/entityId)
-    (:required [:network-awai-contacts/entityId :network-awai-contacts/handle :network-awai-contacts/did :network-awai-contacts/verificationStatus :network-awai-contacts/registeredAt])
-    (:invariant "A ContactIdentity must have a valid DID format and cannot be deleted while active FollowRelationships exist.")
-    (:meaning "governs the lifecycle of a ContactIdentity record from registration through verification to archival"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :network-awai-app-contacts/entityId)
+    (:required [:network-awai-app-contacts/entityId :network-awai-app-contacts/handle :network-awai-app-contacts/registrationTimestamp :network-awai-app-contacts/isActive :network-awai-app-contacts/trustScore])
+    (:invariant "A ContactIdentity must have a unique entityId and cannot be re-registered once revoked; trustScore must remain within [0.0, 1.0].")
+    (:meaning "governs the lifecycle and trust posture of a registered contact identity within the network"))
 
-  (class :network-awai-contacts/FollowRelationship
+  (class :network-awai-app-contacts/FollowRelationship
     (:extends [:kotoba/Resource])
-    (:implements [:network-awai-contacts/DomainGovernedArtifact])
-    (:primary-key :network-awai-contacts/entityId)
-    (:required [:network-awai-contacts/entityId :network-awai-contacts/followCount :network-awai-contacts/isActive :network-awai-contacts/statusLabel])
-    (:invariant "A SurfaceArtifact cannot be marked as published unless a corresponding PublicationRecord with a valid integrityHash exists.")
-    (:meaning "enforces the publication pipeline from artifact compilation through integrity verification to registry publication"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :network-awai-app-contacts/relationshipId)
+    (:required [:network-awai-app-contacts/relationshipId :network-awai-app-contacts/sourceIdentityId :network-awai-app-contacts/targetIdentityId :network-awai-app-contacts/establishedAt :network-awai-app-contacts/revokedAt :network-awai-app-contacts/isRevoked :network-awai-app-contacts/entityId])
+    (:invariant "A FollowRelationship cannot be both isRevoked=true and have a null revokedAt; sourceIdentityId must differ from targetIdentityId.")
+    (:meaning "governs directed follow edges between identities and enforces revocation semantics"))
 
-  (class :network-awai-contacts/SurfaceArtifact
+  (class :network-awai-app-contacts/McpComponent
     (:extends [:kotoba/Resource])
-    (:implements [:network-awai-contacts/DomainGovernedArtifact])
-    (:primary-key :network-awai-contacts/entityId)
-    (:required [:network-awai-contacts/entityId :network-awai-contacts/artifactPath :network-awai-contacts/buildVersion :network-awai-contacts/isPublished :network-awai-contacts/compiledAt])
-    (:invariant "An McpComponent must reference at least one SurfaceArtifact before deployment is permitted.")
-    (:meaning "manages the deployment lifecycle of MCP components and their XRPC proxy bindings"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :network-awai-app-contacts/componentId)
+    (:required [:network-awai-app-contacts/componentId :network-awai-app-contacts/componentName :network-awai-app-contacts/deploymentTimestamp :network-awai-app-contacts/isDeployed])
+    (:invariant "A McpComponent with egressPermitted=false must not have any associated SurfaceArtifact with outbound network dependencies.")
+    (:meaning "governs deployment and egress posture of MCP components within the governed surface"))
 
-  (class :network-awai-contacts/PublicationRecord
+  (class :network-awai-app-contacts/SurfaceArtifact
     (:extends [:kotoba/Resource])
-    (:implements [:network-awai-contacts/DomainGovernedArtifact])
-    (:primary-key :network-awai-contacts/entityId)
-    (:required [:network-awai-contacts/entityId :network-awai-contacts/publicationTarget :network-awai-contacts/integrityHash :network-awai-contacts/publishedAt :network-awai-contacts/rollbackAvailable])
-    (:invariant "A MigrationEvent with isReversible=false must be approved by a governance policy before execution.")
-    (:meaning "tracks and constrains schema migrations across waves, ensuring reversibility and auditability"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :network-awai-app-contacts/artifactId)
+    (:required [:network-awai-app-contacts/artifactId :network-awai-app-contacts/artifactPath :network-awai-app-contacts/buildTimestamp :network-awai-app-contacts/isPublished :network-awai-app-contacts/artifactSizeBytes :network-awai-app-contacts/componentId :network-awai-app-contacts/eventId])
+    (:invariant "A SurfaceArtifact with isPublished=true must have at least one associated PublicationRecord with isPublished=true.")
+    (:meaning "governs the build and publication lifecycle of surface artifacts"))
 
-  (class :network-awai-contacts/McpComponent
+  (class :network-awai-app-contacts/MigrationEvent
     (:extends [:kotoba/Resource])
-    (:implements [:network-awai-contacts/DomainGovernedArtifact])
-    (:primary-key :network-awai-contacts/entityId)
-    (:required [:network-awai-contacts/entityId :network-awai-contacts/componentName :network-awai-contacts/proxyEndpoint :network-awai-contacts/requestCount :network-awai-contacts/lastDeployedAt])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A Model Context Protocol component that exposes contacts data through an XRPC proxy interface."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :network-awai-app-contacts/eventId)
+    (:required [:network-awai-app-contacts/eventId :network-awai-app-contacts/migrationScript :network-awai-app-contacts/executedAt :network-awai-app-contacts/isExecuted])
+    (:invariant "A MigrationEvent with executionMode='VALIDATE_ONLY' must have isExecuted=false; only VALIDATE_AND_EXECUTE mode permits isExecuted=true.")
+    (:meaning "governs schema transition events and their execution mode binding"))
 
-  (class :network-awai-contacts/MigrationEvent
+  (class :network-awai-app-contacts/PublicationRecord
     (:extends [:kotoba/Resource])
-    (:implements [:network-awai-contacts/DomainGovernedArtifact])
-    (:primary-key :network-awai-contacts/entityId)
-    (:required [:network-awai-contacts/entityId :network-awai-contacts/migrationScript :network-awai-contacts/waveNumber :network-awai-contacts/isReversible :network-awai-contacts/executedAt])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A record of schema or data migration applied to the contacts ontology during a wave transition."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :network-awai-app-contacts/publicationId)
+    (:required [:network-awai-app-contacts/publicationId :network-awai-app-contacts/publishedAt :network-awai-app-contacts/isPublished :network-awai-app-contacts/publicationDigest :network-awai-app-contacts/publicationChannel :network-awai-app-contacts/artifactId])
+    (:invariant "A PublicationRecord must have a non-null publishedAt timestamp and a valid publicationDigest matching the source artifact content.")
+    (:meaning "governs the audit trail of artifact and component publications"))
 
-  (relation :network-awai-contacts/identityFollows
-    (:from :network-awai-contacts/ContactIdentity)
-    (:to :network-awai-contacts/FollowRelationship)
-    (:foreign-key :network-awai-contacts/entityId))
+  (relation :network-awai-app-contacts/contactIdentityHasFollowRelationship
+    (:from :network-awai-app-contacts/ContactIdentity)
+    (:to :network-awai-app-contacts/FollowRelationship)
+    (:foreign-key :network-awai-app-contacts/entityId))
 
-  (relation :network-awai-contacts/surfaceHasPublication
-    (:from :network-awai-contacts/SurfaceArtifact)
-    (:to :network-awai-contacts/PublicationRecord)
-    (:foreign-key :network-awai-contacts/entityId))
+  (relation :network-awai-app-contacts/mcpComponentHasSurfaceArtifact
+    (:from :network-awai-app-contacts/McpComponent)
+    (:to :network-awai-app-contacts/SurfaceArtifact)
+    (:foreign-key :network-awai-app-contacts/componentId))
 
-  (relation :network-awai-contacts/mcpServesSurface
-    (:from :network-awai-contacts/McpComponent)
-    (:to :network-awai-contacts/SurfaceArtifact)
-    (:foreign-key :network-awai-contacts/entityId))
+  (relation :network-awai-app-contacts/surfaceArtifactHasPublicationRecord
+    (:from :network-awai-app-contacts/SurfaceArtifact)
+    (:to :network-awai-app-contacts/PublicationRecord)
+    (:foreign-key :network-awai-app-contacts/artifactId))
 
-  (relation :network-awai-contacts/migrationAffectsSurface
-    (:from :network-awai-contacts/MigrationEvent)
-    (:to :network-awai-contacts/SurfaceArtifact)
-    (:foreign-key :network-awai-contacts/entityId))
+  (relation :network-awai-app-contacts/migrationEventAffectsSurfaceArtifact
+    (:from :network-awai-app-contacts/MigrationEvent)
+    (:to :network-awai-app-contacts/SurfaceArtifact)
+    (:foreign-key :network-awai-app-contacts/eventId))
 
-  (relation :network-awai-contacts/identityHasComponent
-    (:from :network-awai-contacts/ContactIdentity)
-    (:to :network-awai-contacts/McpComponent)
-    (:foreign-key :network-awai-contacts/entityId))
+  (cross-relation :network-awai-app-contacts/networkAwaiAppContactsToRepositoryAnchor
+    (:from :network-awai-app-contacts/ContactIdentity)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :network-awai-app-contacts/repositoryAnchorId))
 
-  (action :network-awai-contacts/register-contact-identity
-    (:target :network-awai-contacts/ContactIdentity)
+  (cross-relation :network-awai-app-contacts/networkAwaiAppContactsToCanonicalParent
+    (:from :network-awai-app-contacts/ContactIdentity)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :network-awai-app-contacts/canonicalTargetId))
+
+  (action :network-awai-app-contacts/register-contact-identity
+    (:target :network-awai-app-contacts/ContactIdentity)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new ContactIdentity record with handle, DID, and initial verification state."))
+    (:meaning "Registers a new contact identity in the network with a unique handle, setting initial trust score and activation status."))
 
-  (action :network-awai-contacts/publish-surface-artifact
-    (:target :network-awai-contacts/SurfaceArtifact)
+  (action :network-awai-app-contacts/revoke-follow-relationship
+    (:target :network-awai-app-contacts/FollowRelationship)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a SurfaceArtifact as published and triggers creation of a linked PublicationRecord."))
+    (:meaning "Revokes an existing follow relationship between two contact identities, recording the revocation timestamp."))
 
-  (action :network-awai-contacts/deploy-mcp-component
-    (:target :network-awai-contacts/McpComponent)
+  (action :network-awai-app-contacts/deploy-mcp-component
+    (:target :network-awai-app-contacts/McpComponent)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Updates the proxy endpoint and increments the deployment timestamp for an MCP component."))
+    (:meaning "Deploys a new MCP component to the contacts surface environment, validating the component digest and setting egress posture."))
 
-  (action :network-awai-contacts/execute-migration-event
-    (:target :network-awai-contacts/MigrationEvent)
+  (action :network-awai-app-contacts/publish-surface-artifact
+    (:target :network-awai-app-contacts/SurfaceArtifact)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Records the execution of a migration script against the contacts ontology for the specified wave."))
+    (:meaning "Publishes a compiled surface artifact to the target environment, creating an associated publication record."))
 
-  (action :network-awai-contacts/revoke-follow-relationship
-    (:target :network-awai-contacts/FollowRelationship)
+  (action :network-awai-app-contacts/execute-migration-event
+    (:target :network-awai-app-contacts/MigrationEvent)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Sets the isActive property to false on a FollowRelationship, removing the social connection."))
+    (:meaning "Executes a migration event against the ontology, transitioning schema state according to the governed execution mode."))
 
 )
