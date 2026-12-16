@@ -1,9 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { Person } from './Person.js';
 import type { FollowRelationship } from './FollowRelationship.js';
-import type { RepositoryAnchor } from './RepositoryAnchor.js';
-import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,34 +18,15 @@ import type {
 
 export namespace ContactIdentity {
   export type PropertyKeys =
-    | 'canonicalTargetId'
-    | 'createdAt'
-    | 'egressPermitted'
-    | 'entityId'
-    | 'executionMode'
-    | 'governanceStatus'
-    | 'handle'
-    | 'isActive'
-    | 'ontologyVerificationState'
-    | 'registrationTimestamp'
-    | 'repositoryAnchorId'
-    | 'trustScore'
-    | 'updatedAt'
-    | 'validationDigest';
+    'createdAt' | 'did' | 'entityId' | 'handle' | 'isActive' | 'registrationTimestamp' | 'trustScore' | 'updatedAt';
 
   export interface Links {
-    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
-    readonly followRelationships: FollowRelationship.ObjectSet;
-    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly followers: FollowRelationship.ObjectSet;
+    readonly following: FollowRelationship.ObjectSet;
+    readonly people: Person.ObjectSet;
   }
 
   export interface Props {
-    /**
-     *   property status: active
-     *
-     *   display name: 'CanonicalTargetId'
-     */
-    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,27 +36,15 @@ export namespace ContactIdentity {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'Did'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly did: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'ExecutionMode'
-     */
-    readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GovernanceStatus'
-     */
-    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,21 +60,9 @@ export namespace ContactIdentity {
     /**
      *   property status: active
      *
-     *   display name: 'OntologyVerificationState'
-     */
-    readonly ontologyVerificationState: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'RegistrationTimestamp'
      */
     readonly registrationTimestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RepositoryAnchorId'
-     */
-    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,12 +75,6 @@ export namespace ContactIdentity {
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ValidationDigest'
-     */
-    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -155,7 +105,7 @@ export interface ContactIdentity extends $ObjectTypeDefinition {
     strictProps: ContactIdentity.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ContactIdentity';
-    description: 'A registered identity within the contacts network, representing a user or agent that participates in follow relationships and surface interactions.';
+    description: 'A network identity (handle / DID) that participates in follow relationships.';
     displayName: 'Contact Identity';
     icon: {
       type: 'blueprint';
@@ -163,27 +113,17 @@ export interface ContactIdentity extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {
-      'gov.DomainGovernedArtifact': {};
-    };
-    inverseInterfaceMap: {
-      'gov.DomainGovernedArtifact': {};
-    };
+    interfaceMap: {};
+    inverseInterfaceMap: {};
     links: {
-      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
-      followRelationships: $ObjectMetadata.Link<FollowRelationship, true>;
-      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      followers: $ObjectMetadata.Link<FollowRelationship, true>;
+      following: $ObjectMetadata.Link<FollowRelationship, true>;
+      people: $ObjectMetadata.Link<Person, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
-      /**
-       *   property status: active
-       *
-       *   display name: 'CanonicalTargetId'
-       */
-      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,27 +133,15 @@ export interface ContactIdentity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'Did'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      did: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ExecutionMode'
-       */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GovernanceStatus'
-       */
-      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -229,21 +157,9 @@ export interface ContactIdentity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OntologyVerificationState'
-       */
-      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'RegistrationTimestamp'
        */
       registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RepositoryAnchorId'
-       */
-      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -256,16 +172,10 @@ export interface ContactIdentity extends $ObjectTypeDefinition {
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ValidationDigest'
-       */
-      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.ContactIdentity';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'handle';
     type: 'object';
     visibility: undefined;
   };
