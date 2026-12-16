@@ -1,14 +1,14 @@
 {
-  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-contacts-v1",
-  "ontologyApiName": "networkAwaiAppContacts",
-  "ontologySha256": "a1b8e085727bcd641dc2c61f104ce5638acc4b1f20ffca4280dabd8f4df6bf01",
-  "ontologyMetadataSha256": "d5b912ad77719dee3d9f4ca1aa46016c52d9d0c71dc1f495148271acf8c1807d",
-  "sdkTreeSha256": "8edf45b61979cf69f8348aabcb2f8fb1727dd9c339a60ac7b6ae6f11e48baa0f",
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-renrakusaki-v1",
+  "ontologyApiName": "networkAwaiAppRenrakusaki",
+  "ontologySha256": "5fb5e3e99d535acd023f15ee1e3a798393f694a51079df545b7637333ff72cbf",
+  "ontologyMetadataSha256": "44db9e5f0577161ab4a0943a59935136e0b71007792e0a378ef7c5823e82fcc1",
+  "sdkTreeSha256": "6ea34f8fbdf9ef8192cdde1c4f28f5726ad6bf0b233ee03e757e719c04e134fd",
   "fileCount": 21,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "084729eb2dee8f02d35387b364dad79775f8db5b37d13b20c539499f443e4708"
+      "sha256": "bc3df2bf58248956f6a63c8b1135e55c90141deb62475aaac69a8d318e5c050c"
     },
     {
       "path": "sdk/index.ts",
@@ -76,11 +76,11 @@
     },
     {
       "path": "sdk/ontology/objects/RepositoryAnchor.ts",
-      "sha256": "75f1e83acfc9820bf402aa56f22f17a4bfc23a8e9fb87cde05db5e44c632a10c"
+      "sha256": "4b778307b6cc747293037057baa544b892b53203af07622436a72c798dc6cc56"
     },
     {
       "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
-      "sha256": "8d87fdd612da52cd0e88b3d602b88d129ae7a92fff9933d6a38461f156f8e05e"
+      "sha256": "530cf5043cf5209c60765a158dc565efeb8cf50cf2ac4400442b82c4645982ff"
     },
     {
       "path": "sdk/ontology/objects/SurfaceArtifact.ts",

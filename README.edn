@@ -1,4 +1,4 @@
 {:schema "etzhayyim.repository/v1"
- :name "com-etzhayyim-app-contacts"
+ :name "com-etzhayyim-app-renrakusaki"
  :kind :app
  :canonical-metadata :edn}

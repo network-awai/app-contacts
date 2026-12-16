@@ -3581,7 +3581,7 @@
           "arePatchesEnabled": false
         }
       },
-      "network-awai-app-contacts-to-repository-anchor": {
+      "network-awai-app-renrakusaki-to-repository-anchor": {
         "linkType": {
           "definition": {
             "type": "oneToMany",
@@ -3600,10 +3600,10 @@
               "objectTypeRidManySide": "ContactIdentity",
               "objectTypeRidOneSide": "gov.RepositoryAnchor",
               "oneToManyLinkMetadata": {
-                "apiName": "networkAwaiAppContactsGovernedRecords",
+                "apiName": "networkAwaiAppRenrakusakiGovernedRecords",
                 "displayMetadata": {
-                  "displayName": "networkAwaiAppContactsGovernedRecords",
-                  "pluralDisplayName": "networkAwaiAppContactsGovernedRecords",
+                  "displayName": "networkAwaiAppRenrakusakiGovernedRecords",
+                  "pluralDisplayName": "networkAwaiAppRenrakusakiGovernedRecords",
                   "visibility": "NORMAL",
                   "groupDisplayName": ""
                 },
@@ -3623,7 +3623,7 @@
               ]
             }
           },
-          "id": "network-awai-app-contacts-to-repository-anchor",
+          "id": "network-awai-app-renrakusaki-to-repository-anchor",
           "status": {
             "type": "active",
             "active": {}
@@ -3635,7 +3635,7 @@
           "arePatchesEnabled": false
         }
       },
-      "network-awai-app-contacts-to-canonical-parent": {
+      "network-awai-app-renrakusaki-to-canonical-parent": {
         "linkType": {
           "definition": {
             "type": "oneToMany",
@@ -3654,10 +3654,10 @@
               "objectTypeRidManySide": "ContactIdentity",
               "objectTypeRidOneSide": "oac.SekaiShushuDomain",
               "oneToManyLinkMetadata": {
-                "apiName": "networkAwaiAppContactsDomainItems",
+                "apiName": "networkAwaiAppRenrakusakiDomainItems",
                 "displayMetadata": {
-                  "displayName": "networkAwaiAppContactsDomainItems",
-                  "pluralDisplayName": "networkAwaiAppContactsDomainItems",
+                  "displayName": "networkAwaiAppRenrakusakiDomainItems",
+                  "pluralDisplayName": "networkAwaiAppRenrakusakiDomainItems",
                   "visibility": "NORMAL",
                   "groupDisplayName": ""
                 },
@@ -3677,7 +3677,7 @@
               ]
             }
           },
-          "id": "network-awai-app-contacts-to-canonical-parent",
+          "id": "network-awai-app-renrakusaki-to-canonical-parent",
           "status": {
             "type": "active",
             "active": {}
