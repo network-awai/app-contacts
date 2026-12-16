@@ -1,243 +1,82 @@
 {
   "actionTypes": {
-    "deploy-mcp-component": {
-      "apiName": "deploy-mcp-component",
-      "description": "Deploys a new MCP component to the contacts surface environment, validating the component digest and setting egress posture.",
-      "displayName": "Deploy MCP Component",
+    "add-person-to-group": {
+      "apiName": "add-person-to-group",
+      "description": "Add a Person to a ContactGroup.",
+      "displayName": "Add Person to Group",
       "operations": [
         {
-          "objectTypeApiName": "McpComponent",
+          "objectTypeApiName": "GroupMembership",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "canonicalTargetId": {
+        "groupId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CanonicalTargetId",
-          "required": false,
+          "displayName": "GroupId",
+          "required": true,
           "typeClasses": []
         },
-        "componentId": {
+        "membershipId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ComponentId",
+          "displayName": "MembershipId",
           "required": true,
           "typeClasses": []
         },
-        "componentName": {
+        "personId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ComponentName",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "deploymentTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DeploymentTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isDeployed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsDeployed",
-          "required": true,
-          "typeClasses": []
-        },
-        "ontologyVerificationState": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "OntologyVerificationState",
-          "required": false,
-          "typeClasses": []
-        },
-        "repositoryAnchorId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RepositoryAnchorId",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
+          "displayName": "PersonId",
           "required": true,
           "typeClasses": []
         }
       },
-      "rid": "ri.action.deploy-mcp-component",
+      "rid": "ri.action.add-person-to-group",
       "status": "ACTIVE"
     },
-    "execute-migration-event": {
-      "apiName": "execute-migration-event",
-      "description": "Executes a migration event against the ontology, transitioning schema state according to the governed execution mode.",
-      "displayName": "Execute Migration Event",
+    "create-contact-group": {
+      "apiName": "create-contact-group",
+      "description": "Create a ContactGroup.",
+      "displayName": "Create ContactGroup",
       "operations": [
         {
-          "objectTypeApiName": "MigrationEvent",
+          "objectTypeApiName": "ContactGroup",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "canonicalTargetId": {
+        "description": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CanonicalTargetId",
+          "displayName": "Description",
           "required": false,
           "typeClasses": []
         },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "eventId": {
+        "groupId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EventId",
+          "displayName": "GroupId",
           "required": true,
           "typeClasses": []
         },
-        "executedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ExecutedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
+        "kind": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ExecutionMode",
+          "displayName": "Kind",
           "required": true,
           "typeClasses": [],
           "validation": {
@@ -245,12 +84,12 @@
               "allowedValues": {
                 "options": [
                   {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
+                    "displayName": "system",
+                    "value": "system"
                   },
                   {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
+                    "displayName": "user",
+                    "value": "user"
                   }
                 ],
                 "otherValuesAllowed": false,
@@ -259,306 +98,23 @@
             }
           }
         },
-        "governanceStatus": {
+        "name": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isExecuted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsExecuted",
-          "required": true,
-          "typeClasses": []
-        },
-        "migrationScript": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "MigrationScript",
-          "required": true,
-          "typeClasses": []
-        },
-        "ontologyVerificationState": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "OntologyVerificationState",
-          "required": false,
-          "typeClasses": []
-        },
-        "repositoryAnchorId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RepositoryAnchorId",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
+          "displayName": "Name",
           "required": true,
           "typeClasses": []
         }
       },
-      "rid": "ri.action.execute-migration-event",
+      "rid": "ri.action.create-contact-group",
       "status": "ACTIVE"
     },
-    "publish-surface-artifact": {
-      "apiName": "publish-surface-artifact",
-      "description": "Publishes a compiled surface artifact to the target environment, creating an associated publication record.",
-      "displayName": "Publish Surface Artifact",
-      "operations": [
-        {
-          "objectTypeApiName": "SurfaceArtifact",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "artifactId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ArtifactId",
-          "required": true,
-          "typeClasses": []
-        },
-        "artifactPath": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ArtifactPath",
-          "required": true,
-          "typeClasses": []
-        },
-        "artifactSizeBytes": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ArtifactSizeBytes",
-          "required": false,
-          "typeClasses": []
-        },
-        "buildTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "BuildTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
-        "canonicalTargetId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CanonicalTargetId",
-          "required": false,
-          "typeClasses": []
-        },
-        "componentId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ComponentId",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "eventId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EventId",
-          "required": false,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isPublished": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsPublished",
-          "required": true,
-          "typeClasses": []
-        },
-        "ontologyVerificationState": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "OntologyVerificationState",
-          "required": false,
-          "typeClasses": []
-        },
-        "repositoryAnchorId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RepositoryAnchorId",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.publish-surface-artifact",
-      "status": "ACTIVE"
-    },
-    "register-contact-identity": {
-      "apiName": "register-contact-identity",
-      "description": "Registers a new contact identity in the network with a unique handle, setting initial trust score and activation status.",
-      "displayName": "Register Contact Identity",
+    "create-contact-identity": {
+      "apiName": "create-contact-identity",
+      "description": "Create a ContactIdentity.",
+      "displayName": "Create ContactIdentity",
       "operations": [
         {
           "objectTypeApiName": "ContactIdentity",
@@ -566,31 +122,13 @@
         }
       ],
       "parameters": {
-        "canonicalTargetId": {
+        "did": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CanonicalTargetId",
+          "displayName": "Did",
           "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
           "typeClasses": []
         },
         "entityId": {
@@ -601,68 +139,6 @@
           "displayName": "EntityId",
           "required": true,
           "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
         },
         "handle": {
           "dataType": {
@@ -682,15 +158,6 @@
           "required": true,
           "typeClasses": []
         },
-        "ontologyVerificationState": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "OntologyVerificationState",
-          "required": false,
-          "typeClasses": []
-        },
         "registrationTimestamp": {
           "dataType": {
             "type": "timestamp"
@@ -698,15 +165,6 @@
           "description": "",
           "displayName": "RegistrationTimestamp",
           "required": true,
-          "typeClasses": []
-        },
-        "repositoryAnchorId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RepositoryAnchorId",
-          "required": false,
           "typeClasses": []
         },
         "trustScore": {
@@ -717,33 +175,665 @@
           "displayName": "TrustScore",
           "required": false,
           "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
+        }
+      },
+      "rid": "ri.action.create-contact-identity",
+      "status": "ACTIVE"
+    },
+    "create-email-address": {
+      "apiName": "create-email-address",
+      "description": "Create a EmailAddress.",
+      "displayName": "Create EmailAddress",
+      "operations": [
+        {
+          "objectTypeApiName": "EmailAddress",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "address": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ValidationDigest",
+          "displayName": "Address",
+          "required": true,
+          "typeClasses": []
+        },
+        "emailAddressId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EmailAddressId",
+          "required": true,
+          "typeClasses": []
+        },
+        "isPrimary": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsPrimary",
+          "required": true,
+          "typeClasses": []
+        },
+        "label": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Label",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "home",
+                    "value": "home"
+                  },
+                  {
+                    "displayName": "work",
+                    "value": "work"
+                  },
+                  {
+                    "displayName": "other",
+                    "value": "other"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "personId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PersonId",
           "required": true,
           "typeClasses": []
         }
       },
-      "rid": "ri.action.register-contact-identity",
+      "rid": "ri.action.create-email-address",
       "status": "ACTIVE"
     },
-    "revoke-follow-relationship": {
-      "apiName": "revoke-follow-relationship",
-      "description": "Revokes an existing follow relationship between two contact identities, recording the revocation timestamp.",
-      "displayName": "Revoke Follow Relationship",
+    "create-organization": {
+      "apiName": "create-organization",
+      "description": "Create a Organization.",
+      "displayName": "Create Organization",
+      "operations": [
+        {
+          "objectTypeApiName": "Organization",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "department": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Department",
+          "required": false,
+          "typeClasses": []
+        },
+        "domain": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Domain",
+          "required": false,
+          "typeClasses": []
+        },
+        "name": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Name",
+          "required": true,
+          "typeClasses": []
+        },
+        "organizationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OrganizationId",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.create-organization",
+      "status": "ACTIVE"
+    },
+    "create-person": {
+      "apiName": "create-person",
+      "description": "Create a Person.",
+      "displayName": "Create Person",
+      "operations": [
+        {
+          "objectTypeApiName": "Person",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "displayName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DisplayName",
+          "required": true,
+          "typeClasses": []
+        },
+        "familyName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FamilyName",
+          "required": false,
+          "typeClasses": []
+        },
+        "givenName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GivenName",
+          "required": false,
+          "typeClasses": []
+        },
+        "identityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Network identity of this person, if they are on the Awai network.",
+          "displayName": "IdentityId",
+          "required": false,
+          "typeClasses": []
+        },
+        "isStarred": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsStarred",
+          "required": false,
+          "typeClasses": []
+        },
+        "jobTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "JobTitle",
+          "required": false,
+          "typeClasses": []
+        },
+        "nickname": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Nickname",
+          "required": false,
+          "typeClasses": []
+        },
+        "notesCid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Content address of the user's private notes (never inline plaintext).",
+          "displayName": "NotesCid",
+          "required": false,
+          "typeClasses": []
+        },
+        "organizationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OrganizationId",
+          "required": false,
+          "typeClasses": []
+        },
+        "personId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PersonId",
+          "required": true,
+          "typeClasses": []
+        },
+        "photoFileId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PhotoFileId",
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.create-person",
+      "status": "ACTIVE"
+    },
+    "create-phone-number": {
+      "apiName": "create-phone-number",
+      "description": "Create a PhoneNumber.",
+      "displayName": "Create PhoneNumber",
+      "operations": [
+        {
+          "objectTypeApiName": "PhoneNumber",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "e164": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "E164",
+          "required": true,
+          "typeClasses": []
+        },
+        "isPrimary": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsPrimary",
+          "required": true,
+          "typeClasses": []
+        },
+        "label": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Label",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "mobile",
+                    "value": "mobile"
+                  },
+                  {
+                    "displayName": "home",
+                    "value": "home"
+                  },
+                  {
+                    "displayName": "work",
+                    "value": "work"
+                  },
+                  {
+                    "displayName": "other",
+                    "value": "other"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "personId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PersonId",
+          "required": true,
+          "typeClasses": []
+        },
+        "phoneNumberId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PhoneNumberId",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.create-phone-number",
+      "status": "ACTIVE"
+    },
+    "create-postal-address": {
+      "apiName": "create-postal-address",
+      "description": "Create a PostalAddress.",
+      "displayName": "Create PostalAddress",
+      "operations": [
+        {
+          "objectTypeApiName": "PostalAddress",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "countryCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CountryCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "label": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Label",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "home",
+                    "value": "home"
+                  },
+                  {
+                    "displayName": "work",
+                    "value": "work"
+                  },
+                  {
+                    "displayName": "other",
+                    "value": "other"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "locality": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Locality",
+          "required": true,
+          "typeClasses": []
+        },
+        "personId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PersonId",
+          "required": true,
+          "typeClasses": []
+        },
+        "postalAddressId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PostalAddressId",
+          "required": true,
+          "typeClasses": []
+        },
+        "postalCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PostalCode",
+          "required": false,
+          "typeClasses": []
+        },
+        "region": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Region",
+          "required": false,
+          "typeClasses": []
+        },
+        "streetAddress": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StreetAddress",
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.create-postal-address",
+      "status": "ACTIVE"
+    },
+    "delete-contact-group": {
+      "apiName": "delete-contact-group",
+      "description": "Delete a ContactGroup.",
+      "displayName": "Delete ContactGroup",
+      "operations": [
+        {
+          "objectTypeApiName": "ContactGroup",
+          "type": "deleteObject"
+        }
+      ],
+      "parameters": {
+        "objectToDeleteParameter": {
+          "dataType": {
+            "objectApiName": "ContactGroup",
+            "objectTypeApiName": "ContactGroup",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Delete object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.delete-contact-group",
+      "status": "ACTIVE"
+    },
+    "delete-contact-identity": {
+      "apiName": "delete-contact-identity",
+      "description": "Delete a ContactIdentity.",
+      "displayName": "Delete ContactIdentity",
+      "operations": [
+        {
+          "objectTypeApiName": "ContactIdentity",
+          "type": "deleteObject"
+        }
+      ],
+      "parameters": {
+        "objectToDeleteParameter": {
+          "dataType": {
+            "objectApiName": "ContactIdentity",
+            "objectTypeApiName": "ContactIdentity",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Delete object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.delete-contact-identity",
+      "status": "ACTIVE"
+    },
+    "delete-email-address": {
+      "apiName": "delete-email-address",
+      "description": "Delete a EmailAddress.",
+      "displayName": "Delete EmailAddress",
+      "operations": [
+        {
+          "objectTypeApiName": "EmailAddress",
+          "type": "deleteObject"
+        }
+      ],
+      "parameters": {
+        "objectToDeleteParameter": {
+          "dataType": {
+            "objectApiName": "EmailAddress",
+            "objectTypeApiName": "EmailAddress",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Delete object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.delete-email-address",
+      "status": "ACTIVE"
+    },
+    "delete-follow-relationship": {
+      "apiName": "delete-follow-relationship",
+      "description": "Delete a follow relationship record.",
+      "displayName": "Delete Follow Relationship",
+      "operations": [
+        {
+          "objectTypeApiName": "FollowRelationship",
+          "type": "deleteObject"
+        }
+      ],
+      "parameters": {
+        "objectToDeleteParameter": {
+          "dataType": {
+            "objectApiName": "FollowRelationship",
+            "objectTypeApiName": "FollowRelationship",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Delete object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.delete-follow-relationship",
+      "status": "ACTIVE"
+    },
+    "delete-organization": {
+      "apiName": "delete-organization",
+      "description": "Delete a Organization.",
+      "displayName": "Delete Organization",
+      "operations": [
+        {
+          "objectTypeApiName": "Organization",
+          "type": "deleteObject"
+        }
+      ],
+      "parameters": {
+        "objectToDeleteParameter": {
+          "dataType": {
+            "objectApiName": "Organization",
+            "objectTypeApiName": "Organization",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Delete object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.delete-organization",
+      "status": "ACTIVE"
+    },
+    "delete-person": {
+      "apiName": "delete-person",
+      "description": "Delete a Person.",
+      "displayName": "Delete Person",
+      "operations": [
+        {
+          "objectTypeApiName": "Person",
+          "type": "deleteObject"
+        }
+      ],
+      "parameters": {
+        "objectToDeleteParameter": {
+          "dataType": {
+            "objectApiName": "Person",
+            "objectTypeApiName": "Person",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Delete object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.delete-person",
+      "status": "ACTIVE"
+    },
+    "delete-phone-number": {
+      "apiName": "delete-phone-number",
+      "description": "Delete a PhoneNumber.",
+      "displayName": "Delete PhoneNumber",
+      "operations": [
+        {
+          "objectTypeApiName": "PhoneNumber",
+          "type": "deleteObject"
+        }
+      ],
+      "parameters": {
+        "objectToDeleteParameter": {
+          "dataType": {
+            "objectApiName": "PhoneNumber",
+            "objectTypeApiName": "PhoneNumber",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Delete object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.delete-phone-number",
+      "status": "ACTIVE"
+    },
+    "delete-postal-address": {
+      "apiName": "delete-postal-address",
+      "description": "Delete a PostalAddress.",
+      "displayName": "Delete PostalAddress",
+      "operations": [
+        {
+          "objectTypeApiName": "PostalAddress",
+          "type": "deleteObject"
+        }
+      ],
+      "parameters": {
+        "objectToDeleteParameter": {
+          "dataType": {
+            "objectApiName": "PostalAddress",
+            "objectTypeApiName": "PostalAddress",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Delete object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.delete-postal-address",
+      "status": "ACTIVE"
+    },
+    "follow-identity": {
+      "apiName": "follow-identity",
+      "description": "Create a directed follow edge between two contact identities.",
+      "displayName": "Follow Identity",
       "operations": [
         {
           "objectTypeApiName": "FollowRelationship",
@@ -751,42 +841,6 @@
         }
       ],
       "parameters": {
-        "canonicalTargetId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CanonicalTargetId",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": false,
-          "typeClasses": []
-        },
         "establishedAt": {
           "dataType": {
             "type": "timestamp"
@@ -796,86 +850,6 @@
           "required": true,
           "typeClasses": []
         },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isRevoked": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsRevoked",
-          "required": false,
-          "typeClasses": []
-        },
-        "ontologyVerificationState": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "OntologyVerificationState",
-          "required": false,
-          "typeClasses": []
-        },
         "relationshipId": {
           "dataType": {
             "type": "string"
@@ -883,24 +857,6 @@
           "description": "",
           "displayName": "RelationshipId",
           "required": true,
-          "typeClasses": []
-        },
-        "repositoryAnchorId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RepositoryAnchorId",
-          "required": false,
-          "typeClasses": []
-        },
-        "revokedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "RevokedAt",
-          "required": false,
           "typeClasses": []
         },
         "sourceIdentityId": {
@@ -920,166 +876,994 @@
           "displayName": "TargetIdentityId",
           "required": true,
           "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
+        }
+      },
+      "rid": "ri.action.follow-identity",
+      "status": "ACTIVE"
+    },
+    "grant-transmission-consent": {
+      "apiName": "grant-transmission-consent",
+      "description": "Record the user's explicit single-use consent for one external transmission to an exact recipient set (KOTOBA-164).",
+      "displayName": "Grant Transmission Consent",
+      "operations": [
+        {
+          "objectTypeApiName": "TransmissionConsent",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "actionScope": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ValidationDigest",
+          "displayName": "ActionScope",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "share-person",
+                    "value": "share-person"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "consentId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConsentId",
+          "required": true,
+          "typeClasses": []
+        },
+        "expiresAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ExpiresAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "recipientSetSha256": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RecipientSetSha256",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.grant-transmission-consent",
+      "status": "ACTIVE"
+    },
+    "merge-persons": {
+      "apiName": "merge-persons",
+      "description": "Merge a duplicate Person into a surviving Person: moves every email, phone, postal address, group membership and share, then marks the duplicate merged.",
+      "displayName": "Merge Duplicate People",
+      "operations": [
+        {
+          "objectTypeApiName": "Person",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "mergedIntoPersonId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MergedIntoPersonId",
+          "required": true,
+          "typeClasses": []
+        },
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "Person",
+            "objectTypeApiName": "Person",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.merge-persons",
+      "status": "ACTIVE"
+    },
+    "remove-person-from-group": {
+      "apiName": "remove-person-from-group",
+      "description": "Remove a Person from a ContactGroup.",
+      "displayName": "Remove Person from Group",
+      "operations": [
+        {
+          "objectTypeApiName": "GroupMembership",
+          "type": "deleteObject"
+        }
+      ],
+      "parameters": {
+        "objectToDeleteParameter": {
+          "dataType": {
+            "objectApiName": "GroupMembership",
+            "objectTypeApiName": "GroupMembership",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Delete object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.remove-person-from-group",
+      "status": "ACTIVE"
+    },
+    "restore-person": {
+      "apiName": "restore-person",
+      "description": "Restore a trashed contact.",
+      "displayName": "Restore Person",
+      "operations": [
+        {
+          "objectTypeApiName": "Person",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "Person",
+            "objectTypeApiName": "Person",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.restore-person",
+      "status": "ACTIVE"
+    },
+    "revoke-contact-share": {
+      "apiName": "revoke-contact-share",
+      "description": "Revoke a queued contact share before the host transfers it.",
+      "displayName": "Revoke Contact Share",
+      "operations": [
+        {
+          "objectTypeApiName": "ContactShare",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "ContactShare",
+            "objectTypeApiName": "ContactShare",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.revoke-contact-share",
+      "status": "ACTIVE"
+    },
+    "revoke-follow-relationship": {
+      "apiName": "revoke-follow-relationship",
+      "description": "Revoke an existing follow relationship, recording the revocation time.",
+      "displayName": "Revoke Follow Relationship",
+      "operations": [
+        {
+          "objectTypeApiName": "FollowRelationship",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "FollowRelationship",
+            "objectTypeApiName": "FollowRelationship",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        },
+        "revokedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RevokedAt",
           "required": true,
           "typeClasses": []
         }
       },
       "rid": "ri.action.revoke-follow-relationship",
       "status": "ACTIVE"
+    },
+    "revoke-transmission-consent": {
+      "apiName": "revoke-transmission-consent",
+      "description": "Withdraw an unused transmission consent.",
+      "displayName": "Revoke Transmission Consent",
+      "operations": [
+        {
+          "objectTypeApiName": "TransmissionConsent",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "TransmissionConsent",
+            "objectTypeApiName": "TransmissionConsent",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.revoke-transmission-consent",
+      "status": "ACTIVE"
+    },
+    "share-person": {
+      "apiName": "share-person",
+      "description": "Queue sharing a contact card with an outside recipient. External transmission: requires a matching, unexpired, single-use TransmissionConsent. [external transmission: KOTOBA-164 explicit-per-action consent required]",
+      "displayName": "Share Contact",
+      "operations": [
+        {
+          "objectTypeApiName": "ContactShare",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "consentId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConsentId",
+          "required": true,
+          "typeClasses": []
+        },
+        "personId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PersonId",
+          "required": true,
+          "typeClasses": []
+        },
+        "recipientAddress": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RecipientAddress",
+          "required": true,
+          "typeClasses": []
+        },
+        "shareId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ShareId",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.share-person",
+      "status": "ACTIVE"
+    },
+    "trash-person": {
+      "apiName": "trash-person",
+      "description": "Move a contact to the trash (reversible with restore-person).",
+      "displayName": "Trash Person",
+      "operations": [
+        {
+          "objectTypeApiName": "Person",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "Person",
+            "objectTypeApiName": "Person",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.trash-person",
+      "status": "ACTIVE"
+    },
+    "update-contact-group": {
+      "apiName": "update-contact-group",
+      "description": "Change a ContactGroup.",
+      "displayName": "Update ContactGroup",
+      "operations": [
+        {
+          "objectTypeApiName": "ContactGroup",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "description": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Description",
+          "required": false,
+          "typeClasses": []
+        },
+        "name": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Name",
+          "required": false,
+          "typeClasses": []
+        },
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "ContactGroup",
+            "objectTypeApiName": "ContactGroup",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.update-contact-group",
+      "status": "ACTIVE"
+    },
+    "update-contact-identity": {
+      "apiName": "update-contact-identity",
+      "description": "Change a ContactIdentity.",
+      "displayName": "Update ContactIdentity",
+      "operations": [
+        {
+          "objectTypeApiName": "ContactIdentity",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "did": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Did",
+          "required": false,
+          "typeClasses": []
+        },
+        "handle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Handle",
+          "required": false,
+          "typeClasses": []
+        },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "ContactIdentity",
+            "objectTypeApiName": "ContactIdentity",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        },
+        "trustScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TrustScore",
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.update-contact-identity",
+      "status": "ACTIVE"
+    },
+    "update-email-address": {
+      "apiName": "update-email-address",
+      "description": "Change a EmailAddress.",
+      "displayName": "Update EmailAddress",
+      "operations": [
+        {
+          "objectTypeApiName": "EmailAddress",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "address": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Address",
+          "required": false,
+          "typeClasses": []
+        },
+        "isPrimary": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsPrimary",
+          "required": false,
+          "typeClasses": []
+        },
+        "label": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Label",
+          "required": false,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "home",
+                    "value": "home"
+                  },
+                  {
+                    "displayName": "work",
+                    "value": "work"
+                  },
+                  {
+                    "displayName": "other",
+                    "value": "other"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "EmailAddress",
+            "objectTypeApiName": "EmailAddress",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.update-email-address",
+      "status": "ACTIVE"
+    },
+    "update-organization": {
+      "apiName": "update-organization",
+      "description": "Change a Organization.",
+      "displayName": "Update Organization",
+      "operations": [
+        {
+          "objectTypeApiName": "Organization",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "department": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Department",
+          "required": false,
+          "typeClasses": []
+        },
+        "domain": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Domain",
+          "required": false,
+          "typeClasses": []
+        },
+        "name": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Name",
+          "required": false,
+          "typeClasses": []
+        },
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "Organization",
+            "objectTypeApiName": "Organization",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.update-organization",
+      "status": "ACTIVE"
+    },
+    "update-person": {
+      "apiName": "update-person",
+      "description": "Change a Person.",
+      "displayName": "Update Person",
+      "operations": [
+        {
+          "objectTypeApiName": "Person",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "displayName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DisplayName",
+          "required": false,
+          "typeClasses": []
+        },
+        "familyName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FamilyName",
+          "required": false,
+          "typeClasses": []
+        },
+        "givenName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GivenName",
+          "required": false,
+          "typeClasses": []
+        },
+        "identityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Network identity of this person, if they are on the Awai network.",
+          "displayName": "IdentityId",
+          "required": false,
+          "typeClasses": []
+        },
+        "isStarred": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsStarred",
+          "required": false,
+          "typeClasses": []
+        },
+        "jobTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "JobTitle",
+          "required": false,
+          "typeClasses": []
+        },
+        "nickname": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Nickname",
+          "required": false,
+          "typeClasses": []
+        },
+        "notesCid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Content address of the user's private notes (never inline plaintext).",
+          "displayName": "NotesCid",
+          "required": false,
+          "typeClasses": []
+        },
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "Person",
+            "objectTypeApiName": "Person",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        },
+        "organizationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OrganizationId",
+          "required": false,
+          "typeClasses": []
+        },
+        "photoFileId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PhotoFileId",
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.update-person",
+      "status": "ACTIVE"
+    },
+    "update-phone-number": {
+      "apiName": "update-phone-number",
+      "description": "Change a PhoneNumber.",
+      "displayName": "Update PhoneNumber",
+      "operations": [
+        {
+          "objectTypeApiName": "PhoneNumber",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "e164": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "E164",
+          "required": false,
+          "typeClasses": []
+        },
+        "isPrimary": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsPrimary",
+          "required": false,
+          "typeClasses": []
+        },
+        "label": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Label",
+          "required": false,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "mobile",
+                    "value": "mobile"
+                  },
+                  {
+                    "displayName": "home",
+                    "value": "home"
+                  },
+                  {
+                    "displayName": "work",
+                    "value": "work"
+                  },
+                  {
+                    "displayName": "other",
+                    "value": "other"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "PhoneNumber",
+            "objectTypeApiName": "PhoneNumber",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.update-phone-number",
+      "status": "ACTIVE"
+    },
+    "update-postal-address": {
+      "apiName": "update-postal-address",
+      "description": "Change a PostalAddress.",
+      "displayName": "Update PostalAddress",
+      "operations": [
+        {
+          "objectTypeApiName": "PostalAddress",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "countryCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CountryCode",
+          "required": false,
+          "typeClasses": []
+        },
+        "label": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Label",
+          "required": false,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "home",
+                    "value": "home"
+                  },
+                  {
+                    "displayName": "work",
+                    "value": "work"
+                  },
+                  {
+                    "displayName": "other",
+                    "value": "other"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "locality": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Locality",
+          "required": false,
+          "typeClasses": []
+        },
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "PostalAddress",
+            "objectTypeApiName": "PostalAddress",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        },
+        "postalCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PostalCode",
+          "required": false,
+          "typeClasses": []
+        },
+        "region": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Region",
+          "required": false,
+          "typeClasses": []
+        },
+        "streetAddress": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StreetAddress",
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.update-postal-address",
+      "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
-  "interfaceTypes": {
-    "gov.DomainGovernedArtifact": {
-      "allExtendsInterfaces": [],
-      "allLinks": {},
-      "allProperties": {
-        "gov.egressPermitted": {
-          "apiName": "gov.egressPermitted",
-          "dataType": {
-            "type": "boolean"
-          },
-          "displayName": "gov.egressPermitted",
-          "required": false,
-          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
-          "typeClasses": []
-        },
-        "gov.executionMode": {
-          "apiName": "gov.executionMode",
-          "dataType": {
-            "type": "string"
-          },
-          "displayName": "gov.executionMode",
-          "required": false,
-          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
-          "typeClasses": []
-        },
-        "gov.governanceStatus": {
-          "apiName": "gov.governanceStatus",
-          "dataType": {
-            "type": "string"
-          },
-          "displayName": "gov.governanceStatus",
-          "required": false,
-          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
-          "typeClasses": []
-        },
-        "gov.validationDigest": {
-          "apiName": "gov.validationDigest",
-          "dataType": {
-            "type": "string"
-          },
-          "displayName": "gov.validationDigest",
-          "required": false,
-          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
-          "typeClasses": []
-        }
-      },
-      "allPropertiesV2": {},
-      "apiName": "gov.DomainGovernedArtifact",
-      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
-      "displayName": "DomainGovernedArtifact",
-      "extendsInterfaces": [],
-      "implementedByObjectTypes": [],
-      "links": {},
-      "properties": {
-        "gov.egressPermitted": {
-          "apiName": "gov.egressPermitted",
-          "dataType": {
-            "type": "boolean"
-          },
-          "displayName": "gov.egressPermitted",
-          "required": false,
-          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
-          "typeClasses": []
-        },
-        "gov.executionMode": {
-          "apiName": "gov.executionMode",
-          "dataType": {
-            "type": "string"
-          },
-          "displayName": "gov.executionMode",
-          "required": false,
-          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
-          "typeClasses": []
-        },
-        "gov.governanceStatus": {
-          "apiName": "gov.governanceStatus",
-          "dataType": {
-            "type": "string"
-          },
-          "displayName": "gov.governanceStatus",
-          "required": false,
-          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
-          "typeClasses": []
-        },
-        "gov.validationDigest": {
-          "apiName": "gov.validationDigest",
-          "dataType": {
-            "type": "string"
-          },
-          "displayName": "gov.validationDigest",
-          "required": false,
-          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
-          "typeClasses": []
-        }
-      },
-      "propertiesV2": {},
-      "rid": "ri.interface.gov.DomainGovernedArtifact"
-    }
-  },
+  "interfaceTypes": {},
   "objectTypes": {
-    "ContactIdentity": {
+    "ContactGroup": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "gov.DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
+      "implementsInterfaces2": {},
       "linkTypes": [
         {
-          "apiName": "followRelationships",
+          "apiName": "memberships",
           "cardinality": "MANY",
-          "displayName": "followRelationships",
-          "linkTypeRid": "ri.ContactIdentity.contact-identity-has-follow-relationship.FollowRelationship",
+          "displayName": "memberships",
+          "linkTypeRid": "ri.ContactGroup.group-memberships.GroupMembership",
+          "objectTypeApiName": "GroupMembership",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ContactGroup",
+        "datasources": [],
+        "description": "A label / group of contacts (Google Contacts labels). System groups cannot be renamed or deleted.",
+        "displayName": "Contact Group",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "groupId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ContactGroup.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "description": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Description",
+            "rid": "ri.ContactGroup.description",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "groupId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GroupId",
+            "rid": "ri.ContactGroup.groupId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "kind": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Kind",
+            "rid": "ri.ContactGroup.kind",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "name": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Name",
+            "rid": "ri.ContactGroup.name",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ContactGroup.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ContactGroup",
+        "status": "ACTIVE",
+        "titleProperty": "name"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ContactIdentity": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "people",
+          "cardinality": "MANY",
+          "displayName": "people",
+          "linkTypeRid": "ri.ContactIdentity.identity-people.Person",
+          "objectTypeApiName": "Person",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "following",
+          "cardinality": "MANY",
+          "displayName": "following",
+          "linkTypeRid": "ri.ContactIdentity.identity-follows.FollowRelationship",
           "objectTypeApiName": "FollowRelationship",
           "status": "ACTIVE"
         },
         {
-          "apiName": "repositoryAnchor",
-          "cardinality": "ONE",
-          "displayName": "repositoryAnchor",
-          "foreignKeyPropertyApiName": "repositoryAnchorId",
-          "linkTypeRid": "ri.gov.RepositoryAnchor.network-awai-app-renrakusaki-to-repository-anchor.ContactIdentity",
-          "objectTypeApiName": "gov.RepositoryAnchor",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "canonicalDomain",
-          "cardinality": "ONE",
-          "displayName": "canonicalDomain",
-          "foreignKeyPropertyApiName": "canonicalTargetId",
-          "linkTypeRid": "ri.oac.SekaiShushuDomain.network-awai-app-renrakusaki-to-canonical-parent.ContactIdentity",
-          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "apiName": "followers",
+          "cardinality": "MANY",
+          "displayName": "followers",
+          "linkTypeRid": "ri.ContactIdentity.identity-followers.FollowRelationship",
+          "objectTypeApiName": "FollowRelationship",
           "status": "ACTIVE"
         }
       ],
@@ -1087,7 +1871,7 @@
         "aliases": [],
         "apiName": "ContactIdentity",
         "datasources": [],
-        "description": "A registered identity within the contacts network, representing a user or agent that participates in follow relationships and surface interactions.",
+        "description": "A network identity (handle / DID) that participates in follow relationships.",
         "displayName": "Contact Identity",
         "icon": {
           "color": "#2D72D2",
@@ -1097,18 +1881,6 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "canonicalTargetId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CanonicalTargetId",
-            "rid": "ri.ContactIdentity.canonicalTargetId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1121,12 +1893,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "egressPermitted": {
+          "did": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "EgressPermitted",
-            "rid": "ri.ContactIdentity.egressPermitted",
+            "displayName": "Did",
+            "rid": "ri.ContactIdentity.did",
             "status": {
               "type": "active"
             },
@@ -1139,30 +1911,6 @@
             },
             "displayName": "EntityId",
             "rid": "ri.ContactIdentity.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.ContactIdentity.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.ContactIdentity.governanceStatus",
             "status": {
               "type": "active"
             },
@@ -1193,36 +1941,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ontologyVerificationState": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "OntologyVerificationState",
-            "rid": "ri.ContactIdentity.ontologyVerificationState",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "registrationTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "RegistrationTimestamp",
             "rid": "ri.ContactIdentity.registrationTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "repositoryAnchorId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RepositoryAnchorId",
-            "rid": "ri.ContactIdentity.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1252,67 +1976,57 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.ContactIdentity.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.ContactIdentity",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "handle"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "FollowRelationship": {
+    "ContactShare": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "gov.DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
+      "implementsInterfaces2": {},
       "linkTypes": [
         {
-          "apiName": "sourceIdentity",
+          "apiName": "person",
           "cardinality": "ONE",
-          "displayName": "sourceIdentity",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ContactIdentity.contact-identity-has-follow-relationship.FollowRelationship",
-          "objectTypeApiName": "ContactIdentity",
+          "displayName": "person",
+          "foreignKeyPropertyApiName": "personId",
+          "linkTypeRid": "ri.Person.person-shares.ContactShare",
+          "objectTypeApiName": "Person",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "consent",
+          "cardinality": "ONE",
+          "displayName": "consent",
+          "foreignKeyPropertyApiName": "consentId",
+          "linkTypeRid": "ri.TransmissionConsent.consent-shares.ContactShare",
+          "objectTypeApiName": "TransmissionConsent",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "FollowRelationship",
+        "apiName": "ContactShare",
         "datasources": [],
-        "description": "A directed follow edge between two contact identities, governing visibility and interaction permissions within the contacts surface.",
-        "displayName": "Follow Relationship",
+        "description": "Sharing a contact card with someone outside (external transmission, consent-gated). The host performs the transfer; the record holds no card content.",
+        "displayName": "Contact Share",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "relationshipId",
+        "primaryKey": "shareId",
         "properties": {
-          "canonicalTargetId": {
+          "consentId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CanonicalTargetId",
-            "rid": "ri.FollowRelationship.canonicalTargetId",
+            "displayName": "ConsentId",
+            "rid": "ri.ContactShare.consentId",
             "status": {
               "type": "active"
             },
@@ -1324,31 +2038,242 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.FollowRelationship.createdAt",
+            "rid": "ri.ContactShare.createdAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.FollowRelationship.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
+          "personId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EntityId",
-            "rid": "ri.FollowRelationship.entityId",
+            "displayName": "PersonId",
+            "rid": "ri.ContactShare.personId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recipientAddress": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RecipientAddress",
+            "rid": "ri.ContactShare.recipientAddress",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shareId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ShareId",
+            "rid": "ri.ContactShare.shareId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "state": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "State",
+            "rid": "ri.ContactShare.state",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ContactShare.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ContactShare",
+        "status": "ACTIVE",
+        "titleProperty": "shareId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "EmailAddress": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "person",
+          "cardinality": "ONE",
+          "displayName": "person",
+          "foreignKeyPropertyApiName": "personId",
+          "linkTypeRid": "ri.Person.person-email-addresses.EmailAddress",
+          "objectTypeApiName": "Person",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "EmailAddress",
+        "datasources": [],
+        "description": "An email address belonging to a Person.",
+        "displayName": "Email Address",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "emailAddressId",
+        "properties": {
+          "address": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Address",
+            "rid": "ri.EmailAddress.address",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.EmailAddress.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "emailAddressId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EmailAddressId",
+            "rid": "ri.EmailAddress.emailAddressId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isPrimary": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsPrimary",
+            "rid": "ri.EmailAddress.isPrimary",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "label": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Label",
+            "rid": "ri.EmailAddress.label",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "personId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PersonId",
+            "rid": "ri.EmailAddress.personId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.EmailAddress.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.EmailAddress",
+        "status": "ACTIVE",
+        "titleProperty": "address"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "FollowRelationship": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "sourceIdentity",
+          "cardinality": "ONE",
+          "displayName": "sourceIdentity",
+          "foreignKeyPropertyApiName": "sourceIdentityId",
+          "linkTypeRid": "ri.ContactIdentity.identity-follows.FollowRelationship",
+          "objectTypeApiName": "ContactIdentity",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "targetIdentity",
+          "cardinality": "ONE",
+          "displayName": "targetIdentity",
+          "foreignKeyPropertyApiName": "targetIdentityId",
+          "linkTypeRid": "ri.ContactIdentity.identity-followers.FollowRelationship",
+          "objectTypeApiName": "ContactIdentity",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "FollowRelationship",
+        "datasources": [],
+        "description": "A directed follow edge between two contact identities.",
+        "displayName": "Follow Relationship",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "relationshipId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.FollowRelationship.createdAt",
             "status": {
               "type": "active"
             },
@@ -1367,30 +2292,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.FollowRelationship.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.FollowRelationship.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "isRevoked": {
             "dataType": {
               "type": "boolean"
@@ -1403,36 +2304,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ontologyVerificationState": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "OntologyVerificationState",
-            "rid": "ri.FollowRelationship.ontologyVerificationState",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "relationshipId": {
             "dataType": {
               "type": "string"
             },
             "displayName": "RelationshipId",
             "rid": "ri.FollowRelationship.relationshipId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "repositoryAnchorId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RepositoryAnchorId",
-            "rid": "ri.FollowRelationship.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1486,18 +2363,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.FollowRelationship.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.FollowRelationship",
@@ -1506,929 +2371,97 @@
       },
       "sharedPropertyTypeMapping": {}
     },
-    "McpComponent": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "gov.DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "surfaceArtifacts",
-          "cardinality": "MANY",
-          "displayName": "surfaceArtifacts",
-          "linkTypeRid": "ri.McpComponent.mcp-component-has-surface-artifact.SurfaceArtifact",
-          "objectTypeApiName": "SurfaceArtifact",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "McpComponent",
-        "datasources": [],
-        "description": "A Model Context Protocol component deployed within the contacts surface, providing tooling and agent capabilities.",
-        "displayName": "MCP Component",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "componentId",
-        "properties": {
-          "canonicalTargetId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CanonicalTargetId",
-            "rid": "ri.McpComponent.canonicalTargetId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "componentId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ComponentId",
-            "rid": "ri.McpComponent.componentId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "componentName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ComponentName",
-            "rid": "ri.McpComponent.componentName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.McpComponent.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "deploymentTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "DeploymentTimestamp",
-            "rid": "ri.McpComponent.deploymentTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.McpComponent.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.McpComponent.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.McpComponent.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isDeployed": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsDeployed",
-            "rid": "ri.McpComponent.isDeployed",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ontologyVerificationState": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "OntologyVerificationState",
-            "rid": "ri.McpComponent.ontologyVerificationState",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "repositoryAnchorId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RepositoryAnchorId",
-            "rid": "ri.McpComponent.repositoryAnchorId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.McpComponent.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.McpComponent.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.McpComponent",
-        "status": "ACTIVE",
-        "titleProperty": "componentId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "MigrationEvent": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "gov.DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "affectedArtifacts",
-          "cardinality": "MANY",
-          "displayName": "affectedArtifacts",
-          "linkTypeRid": "ri.MigrationEvent.migration-event-affects-surface-artifact.SurfaceArtifact",
-          "objectTypeApiName": "SurfaceArtifact",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "MigrationEvent",
-        "datasources": [],
-        "description": "A recorded event in the migration pipeline, tracking schema or data transitions between ontology versions.",
-        "displayName": "Migration Event",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "eventId",
-        "properties": {
-          "canonicalTargetId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CanonicalTargetId",
-            "rid": "ri.MigrationEvent.canonicalTargetId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.MigrationEvent.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.MigrationEvent.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "eventId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EventId",
-            "rid": "ri.MigrationEvent.eventId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ExecutedAt",
-            "rid": "ri.MigrationEvent.executedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.MigrationEvent.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.MigrationEvent.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isExecuted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsExecuted",
-            "rid": "ri.MigrationEvent.isExecuted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "migrationScript": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "MigrationScript",
-            "rid": "ri.MigrationEvent.migrationScript",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ontologyVerificationState": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "OntologyVerificationState",
-            "rid": "ri.MigrationEvent.ontologyVerificationState",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "repositoryAnchorId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RepositoryAnchorId",
-            "rid": "ri.MigrationEvent.repositoryAnchorId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.MigrationEvent.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.MigrationEvent.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.MigrationEvent",
-        "status": "ACTIVE",
-        "titleProperty": "eventId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "PublicationRecord": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "gov.DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "publishedArtifact",
-          "cardinality": "ONE",
-          "displayName": "publishedArtifact",
-          "foreignKeyPropertyApiName": "artifactId",
-          "linkTypeRid": "ri.SurfaceArtifact.surface-artifact-has-publication-record.PublicationRecord",
-          "objectTypeApiName": "SurfaceArtifact",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "PublicationRecord",
-        "datasources": [],
-        "description": "A record tracking the publication of a surface artifact or MCP component to the contacts surface environment.",
-        "displayName": "Publication Record",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "publicationId",
-        "properties": {
-          "artifactId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ArtifactId",
-            "rid": "ri.PublicationRecord.artifactId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "canonicalTargetId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CanonicalTargetId",
-            "rid": "ri.PublicationRecord.canonicalTargetId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.PublicationRecord.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.PublicationRecord.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.PublicationRecord.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.PublicationRecord.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isPublished": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsPublished",
-            "rid": "ri.PublicationRecord.isPublished",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ontologyVerificationState": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "OntologyVerificationState",
-            "rid": "ri.PublicationRecord.ontologyVerificationState",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "publicationChannel": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "PublicationChannel",
-            "rid": "ri.PublicationRecord.publicationChannel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "publicationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "PublicationDigest",
-            "rid": "ri.PublicationRecord.publicationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "publicationId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "PublicationId",
-            "rid": "ri.PublicationRecord.publicationId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "publishedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "PublishedAt",
-            "rid": "ri.PublicationRecord.publishedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "repositoryAnchorId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RepositoryAnchorId",
-            "rid": "ri.PublicationRecord.repositoryAnchorId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.PublicationRecord.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.PublicationRecord.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.PublicationRecord",
-        "status": "ACTIVE",
-        "titleProperty": "publicationId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "SurfaceArtifact": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "gov.DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "hostingComponent",
-          "cardinality": "ONE",
-          "displayName": "hostingComponent",
-          "foreignKeyPropertyApiName": "componentId",
-          "linkTypeRid": "ri.McpComponent.mcp-component-has-surface-artifact.SurfaceArtifact",
-          "objectTypeApiName": "McpComponent",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "publicationRecords",
-          "cardinality": "MANY",
-          "displayName": "publicationRecords",
-          "linkTypeRid": "ri.SurfaceArtifact.surface-artifact-has-publication-record.PublicationRecord",
-          "objectTypeApiName": "PublicationRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "triggeringEvent",
-          "cardinality": "ONE",
-          "displayName": "triggeringEvent",
-          "foreignKeyPropertyApiName": "eventId",
-          "linkTypeRid": "ri.MigrationEvent.migration-event-affects-surface-artifact.SurfaceArtifact",
-          "objectTypeApiName": "MigrationEvent",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "SurfaceArtifact",
-        "datasources": [],
-        "description": "A compiled or published artifact representing the contacts surface, including WASM modules and EDN surface definitions.",
-        "displayName": "Surface Artifact",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "artifactId",
-        "properties": {
-          "artifactId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ArtifactId",
-            "rid": "ri.SurfaceArtifact.artifactId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "artifactPath": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ArtifactPath",
-            "rid": "ri.SurfaceArtifact.artifactPath",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "artifactSizeBytes": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ArtifactSizeBytes",
-            "rid": "ri.SurfaceArtifact.artifactSizeBytes",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "buildTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "BuildTimestamp",
-            "rid": "ri.SurfaceArtifact.buildTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "canonicalTargetId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CanonicalTargetId",
-            "rid": "ri.SurfaceArtifact.canonicalTargetId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "componentId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ComponentId",
-            "rid": "ri.SurfaceArtifact.componentId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.SurfaceArtifact.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.SurfaceArtifact.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "eventId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EventId",
-            "rid": "ri.SurfaceArtifact.eventId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.SurfaceArtifact.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.SurfaceArtifact.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isPublished": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsPublished",
-            "rid": "ri.SurfaceArtifact.isPublished",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ontologyVerificationState": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "OntologyVerificationState",
-            "rid": "ri.SurfaceArtifact.ontologyVerificationState",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "repositoryAnchorId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RepositoryAnchorId",
-            "rid": "ri.SurfaceArtifact.repositoryAnchorId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.SurfaceArtifact.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.SurfaceArtifact.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.SurfaceArtifact",
-        "status": "ACTIVE",
-        "titleProperty": "artifactId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "gov.RepositoryAnchor": {
+    "GroupMembership": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {},
       "linkTypes": [
         {
-          "apiName": "networkAwaiAppRenrakusakiGovernedRecords",
-          "cardinality": "MANY",
-          "displayName": "networkAwaiAppRenrakusakiGovernedRecords",
-          "linkTypeRid": "ri.gov.RepositoryAnchor.network-awai-app-renrakusaki-to-repository-anchor.ContactIdentity",
-          "objectTypeApiName": "ContactIdentity",
+          "apiName": "person",
+          "cardinality": "ONE",
+          "displayName": "person",
+          "foreignKeyPropertyApiName": "personId",
+          "linkTypeRid": "ri.Person.person-group-memberships.GroupMembership",
+          "objectTypeApiName": "Person",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "group",
+          "cardinality": "ONE",
+          "displayName": "group",
+          "foreignKeyPropertyApiName": "groupId",
+          "linkTypeRid": "ri.ContactGroup.group-memberships.GroupMembership",
+          "objectTypeApiName": "ContactGroup",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "gov.RepositoryAnchor",
+        "apiName": "GroupMembership",
         "datasources": [],
-        "displayName": "Repository Anchor",
+        "description": "Membership of a Person in a ContactGroup (many-to-many join object).",
+        "displayName": "Group Membership",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "repoId",
+        "primaryKey": "membershipId",
         "properties": {
-          "org": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "Owned Organization",
-            "rid": "ri.gov.RepositoryAnchor.org",
+            "displayName": "CreatedAt",
+            "rid": "ri.GroupMembership.createdAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "repoId": {
+          "groupId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Repository ID",
-            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "displayName": "GroupId",
+            "rid": "ri.GroupMembership.groupId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "verificationState": {
+          "membershipId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Verification State",
-            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "displayName": "MembershipId",
+            "rid": "ri.GroupMembership.membershipId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "personId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PersonId",
+            "rid": "ri.GroupMembership.personId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.GroupMembership.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2436,56 +2469,105 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.gov.RepositoryAnchor",
+        "rid": "ri.GroupMembership",
         "status": "ACTIVE",
-        "titleProperty": "repoId"
+        "titleProperty": "membershipId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "oac.SekaiShushuDomain": {
+    "Organization": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {},
       "linkTypes": [
         {
-          "apiName": "networkAwaiAppRenrakusakiDomainItems",
+          "apiName": "people",
           "cardinality": "MANY",
-          "displayName": "networkAwaiAppRenrakusakiDomainItems",
-          "linkTypeRid": "ri.oac.SekaiShushuDomain.network-awai-app-renrakusaki-to-canonical-parent.ContactIdentity",
-          "objectTypeApiName": "ContactIdentity",
+          "displayName": "people",
+          "linkTypeRid": "ri.Organization.organization-people.Person",
+          "objectTypeApiName": "Person",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "oac.SekaiShushuDomain",
+        "apiName": "Organization",
         "datasources": [],
-        "displayName": "Sekai Shushu Domain",
+        "description": "A company or organization people belong to.",
+        "displayName": "Organization",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "domainId",
+        "primaryKey": "organizationId",
         "properties": {
-          "canonicalCode": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "Canonical Code",
-            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "displayName": "CreatedAt",
+            "rid": "ri.Organization.createdAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "domainId": {
+          "department": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Canonical Parent ID",
-            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "displayName": "Department",
+            "rid": "ri.Organization.department",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domain": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Domain",
+            "rid": "ri.Organization.domain",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "name": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Name",
+            "rid": "ri.Organization.name",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "organizationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OrganizationId",
+            "rid": "ri.Organization.organizationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.Organization.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2493,57 +2575,834 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.oac.SekaiShushuDomain",
+        "rid": "ri.Organization",
         "status": "ACTIVE",
-        "titleProperty": "domainId"
+        "titleProperty": "name"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "Person": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "emailAddresses",
+          "cardinality": "MANY",
+          "displayName": "emailAddresses",
+          "linkTypeRid": "ri.Person.person-email-addresses.EmailAddress",
+          "objectTypeApiName": "EmailAddress",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "phoneNumbers",
+          "cardinality": "MANY",
+          "displayName": "phoneNumbers",
+          "linkTypeRid": "ri.Person.person-phone-numbers.PhoneNumber",
+          "objectTypeApiName": "PhoneNumber",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "postalAddresses",
+          "cardinality": "MANY",
+          "displayName": "postalAddresses",
+          "linkTypeRid": "ri.Person.person-postal-addresses.PostalAddress",
+          "objectTypeApiName": "PostalAddress",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "organization",
+          "cardinality": "ONE",
+          "displayName": "organization",
+          "foreignKeyPropertyApiName": "organizationId",
+          "linkTypeRid": "ri.Organization.organization-people.Person",
+          "objectTypeApiName": "Organization",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "groupMemberships",
+          "cardinality": "MANY",
+          "displayName": "groupMemberships",
+          "linkTypeRid": "ri.Person.person-group-memberships.GroupMembership",
+          "objectTypeApiName": "GroupMembership",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "identity",
+          "cardinality": "ONE",
+          "displayName": "identity",
+          "foreignKeyPropertyApiName": "identityId",
+          "linkTypeRid": "ri.ContactIdentity.identity-people.Person",
+          "objectTypeApiName": "ContactIdentity",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "mergedDuplicates",
+          "cardinality": "MANY",
+          "displayName": "mergedDuplicates",
+          "linkTypeRid": "ri.Person.person-merged-into.Person",
+          "objectTypeApiName": "Person",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "mergedInto",
+          "cardinality": "ONE",
+          "displayName": "mergedInto",
+          "foreignKeyPropertyApiName": "mergedIntoPersonId",
+          "linkTypeRid": "ri.Person.person-merged-into.Person",
+          "objectTypeApiName": "Person",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "shares",
+          "cardinality": "MANY",
+          "displayName": "shares",
+          "linkTypeRid": "ri.Person.person-shares.ContactShare",
+          "objectTypeApiName": "ContactShare",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "photoFile",
+          "cardinality": "ONE",
+          "displayName": "photoFile",
+          "foreignKeyPropertyApiName": "photoFileId",
+          "linkTypeRid": "ri.hozon.File.file-person-photos.Person",
+          "objectTypeApiName": "hozon.File",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "Person",
+        "datasources": [],
+        "description": "A contact the user knows. Canonical Person type for Awai apps: otegami senders/recipients and yotei attendees reference renrakusaki.Person by personId.",
+        "displayName": "Person",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "personId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.Person.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "displayName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DisplayName",
+            "rid": "ri.Person.displayName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "familyName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FamilyName",
+            "rid": "ri.Person.familyName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "givenName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GivenName",
+            "rid": "ri.Person.givenName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "identityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "description": "Network identity of this person, if they are on the Awai network.",
+            "displayName": "IdentityId",
+            "rid": "ri.Person.identityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isStarred": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsStarred",
+            "rid": "ri.Person.isStarred",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "jobTitle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "JobTitle",
+            "rid": "ri.Person.jobTitle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "mergedIntoPersonId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MergedIntoPersonId",
+            "rid": "ri.Person.mergedIntoPersonId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "nickname": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Nickname",
+            "rid": "ri.Person.nickname",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "notesCid": {
+            "dataType": {
+              "type": "string"
+            },
+            "description": "Content address of the user's private notes (never inline plaintext).",
+            "displayName": "NotesCid",
+            "rid": "ri.Person.notesCid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "organizationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OrganizationId",
+            "rid": "ri.Person.organizationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "personId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PersonId",
+            "rid": "ri.Person.personId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "photoFileId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PhotoFileId",
+            "rid": "ri.Person.photoFileId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "state": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "State",
+            "rid": "ri.Person.state",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.Person.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.Person",
+        "status": "ACTIVE",
+        "titleProperty": "displayName"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "PhoneNumber": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "person",
+          "cardinality": "ONE",
+          "displayName": "person",
+          "foreignKeyPropertyApiName": "personId",
+          "linkTypeRid": "ri.Person.person-phone-numbers.PhoneNumber",
+          "objectTypeApiName": "Person",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "PhoneNumber",
+        "datasources": [],
+        "description": "A phone number (E.164) belonging to a Person.",
+        "displayName": "Phone Number",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "phoneNumberId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.PhoneNumber.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "e164": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "E164",
+            "rid": "ri.PhoneNumber.e164",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isPrimary": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsPrimary",
+            "rid": "ri.PhoneNumber.isPrimary",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "label": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Label",
+            "rid": "ri.PhoneNumber.label",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "personId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PersonId",
+            "rid": "ri.PhoneNumber.personId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "phoneNumberId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PhoneNumberId",
+            "rid": "ri.PhoneNumber.phoneNumberId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.PhoneNumber.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.PhoneNumber",
+        "status": "ACTIVE",
+        "titleProperty": "e164"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "PostalAddress": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "person",
+          "cardinality": "ONE",
+          "displayName": "person",
+          "foreignKeyPropertyApiName": "personId",
+          "linkTypeRid": "ri.Person.person-postal-addresses.PostalAddress",
+          "objectTypeApiName": "Person",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "PostalAddress",
+        "datasources": [],
+        "description": "A postal address belonging to a Person.",
+        "displayName": "Postal Address",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "postalAddressId",
+        "properties": {
+          "countryCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CountryCode",
+            "rid": "ri.PostalAddress.countryCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.PostalAddress.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "label": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Label",
+            "rid": "ri.PostalAddress.label",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "locality": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Locality",
+            "rid": "ri.PostalAddress.locality",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "personId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PersonId",
+            "rid": "ri.PostalAddress.personId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "postalAddressId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PostalAddressId",
+            "rid": "ri.PostalAddress.postalAddressId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "postalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PostalCode",
+            "rid": "ri.PostalAddress.postalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "region": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Region",
+            "rid": "ri.PostalAddress.region",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "streetAddress": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StreetAddress",
+            "rid": "ri.PostalAddress.streetAddress",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.PostalAddress.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.PostalAddress",
+        "status": "ACTIVE",
+        "titleProperty": "locality"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "TransmissionConsent": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "shares",
+          "cardinality": "MANY",
+          "displayName": "shares",
+          "linkTypeRid": "ri.TransmissionConsent.consent-shares.ContactShare",
+          "objectTypeApiName": "ContactShare",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "TransmissionConsent",
+        "datasources": [],
+        "description": "The user's explicit, single-use consent (KOTOBA-164) for one external transmission to an exact recipient set.",
+        "displayName": "Transmission Consent",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "consentId",
+        "properties": {
+          "actionScope": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ActionScope",
+            "rid": "ri.TransmissionConsent.actionScope",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "consentId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConsentId",
+            "rid": "ri.TransmissionConsent.consentId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.TransmissionConsent.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "expiresAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ExpiresAt",
+            "rid": "ri.TransmissionConsent.expiresAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recipientSetSha256": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RecipientSetSha256",
+            "rid": "ri.TransmissionConsent.recipientSetSha256",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "state": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "State",
+            "rid": "ri.TransmissionConsent.state",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.TransmissionConsent.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.TransmissionConsent",
+        "status": "ACTIVE",
+        "titleProperty": "consentId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "hozon.File": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "personPhotos",
+          "cardinality": "MANY",
+          "displayName": "personPhotos",
+          "linkTypeRid": "ri.hozon.File.file-person-photos.Person",
+          "objectTypeApiName": "Person",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "hozon.File",
+        "datasources": [],
+        "displayName": "File",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "fileId",
+        "properties": {
+          "fileId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "fileId",
+            "rid": "ri.hozon.File.fileId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.hozon.File",
+        "status": "ACTIVE",
+        "titleProperty": "fileId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiAppRenrakusaki",
-    "description": "Ontology for the network-awai/app-renrakusaki repository governing contact identities, follow relationships, MCP components, surface artifacts, migration events, and publication records within a Palantir",
-    "displayName": "App Contacts Network Ontology",
+    "description": "User ontology for network-awai/app-renrakusaki (Contacts): people, email addresses, phone numbers, postal addresses, organizations, contact groups, network identities and follow relationships, with consent-gated sharing.",
+    "displayName": "Renrakusaki Contacts Ontology",
     "rid": "ri.ontology.main.ontology.network-awai-app-renrakusaki-v1"
   },
-  "queryTypes": {},
-  "sharedPropertyTypes": {
-    "gov.egressPermitted": {
-      "apiName": "gov.egressPermitted",
-      "dataType": {
-        "type": "boolean"
+  "queryTypes": {
+    "findPersonByEmail": {
+      "apiName": "findPersonByEmail",
+      "description": "Active people owning an email address (case-insensitive).",
+      "displayName": "Find Person by Email",
+      "output": {
+        "objectApiName": "Person",
+        "objectTypeApiName": "Person",
+        "type": "objectSet"
       },
-      "displayName": "gov.egressPermitted",
-      "rid": "ri.spt.gov.egressPermitted",
-      "typeClasses": []
+      "parameters": {
+        "address": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Email address"
+        }
+      },
+      "rid": "ri.function-registry.main.ontology.network-awai-app-renrakusaki-v1.query.findPersonByEmail",
+      "typeReferences": {},
+      "version": "1.0.0"
     },
-    "gov.executionMode": {
-      "apiName": "gov.executionMode",
-      "dataType": {
-        "type": "string"
+    "findPersonByPhone": {
+      "apiName": "findPersonByPhone",
+      "description": "Active people owning a phone number (formatting-insensitive E.164 match).",
+      "displayName": "Find Person by Phone",
+      "output": {
+        "objectApiName": "Person",
+        "objectTypeApiName": "Person",
+        "type": "objectSet"
       },
-      "displayName": "gov.executionMode",
-      "rid": "ri.spt.gov.executionMode",
-      "typeClasses": []
+      "parameters": {
+        "phone": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Phone number in any common format"
+        }
+      },
+      "rid": "ri.function-registry.main.ontology.network-awai-app-renrakusaki-v1.query.findPersonByPhone",
+      "typeReferences": {},
+      "version": "1.0.0"
     },
-    "gov.governanceStatus": {
-      "apiName": "gov.governanceStatus",
-      "dataType": {
-        "type": "string"
+    "membersOfGroup": {
+      "apiName": "membersOfGroup",
+      "description": "Active people in a contact group, ordered by display name.",
+      "displayName": "Members of Group",
+      "output": {
+        "objectApiName": "Person",
+        "objectTypeApiName": "Person",
+        "type": "objectSet"
       },
-      "displayName": "gov.governanceStatus",
-      "rid": "ri.spt.gov.governanceStatus",
-      "typeClasses": []
+      "parameters": {
+        "groupId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "ContactGroup primary key"
+        }
+      },
+      "rid": "ri.function-registry.main.ontology.network-awai-app-renrakusaki-v1.query.membersOfGroup",
+      "typeReferences": {},
+      "version": "1.0.0"
     },
-    "gov.validationDigest": {
-      "apiName": "gov.validationDigest",
-      "dataType": {
-        "type": "string"
+    "possibleDuplicates": {
+      "apiName": "possibleDuplicates",
+      "description": "Other active people that share a normalized email, phone, or display name with the given person (merge candidates).",
+      "displayName": "Possible Duplicates",
+      "output": {
+        "objectApiName": "Person",
+        "objectTypeApiName": "Person",
+        "type": "objectSet"
       },
-      "displayName": "gov.validationDigest",
-      "rid": "ri.spt.gov.validationDigest",
-      "typeClasses": []
+      "parameters": {
+        "personId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Person primary key"
+        }
+      },
+      "rid": "ri.function-registry.main.ontology.network-awai-app-renrakusaki-v1.query.possibleDuplicates",
+      "typeReferences": {},
+      "version": "1.0.0"
     }
   },
+  "sharedPropertyTypes": {},
   "valueTypes": {}
 }

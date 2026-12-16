@@ -1,3 +1,4 @@
 node_modules/
 sdk/dist/
+repo-meta/sdk/dist/
 .agent-output/
