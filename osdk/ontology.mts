@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for network-awai/app-contacts under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,20 +128,23 @@ export const objContactIdentity = defineObject({
   apiName: "ContactIdentity",
   displayName: "Contact Identity",
   pluralDisplayName: "Contact Identitys",
-  description: "Represents a user identity record in the AT Protocol contacts network, including handle, DID, and verification state.",
+  description: "A registered identity within the contacts network, representing a user or agent that participates in follow relationships and surface interactions.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     handle: str(),
-    did: str(),
-    verificationStatus: bool(),
-    registeredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    registrationTimestamp: ts(),
+    isActive: bool(),
+    trustScore: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,65 +154,25 @@ export const objFollowRelationship = defineObject({
   apiName: "FollowRelationship",
   displayName: "Follow Relationship",
   pluralDisplayName: "Follow Relationships",
-  description: "A directed follow edge between two identities in the contacts graph, representing a social connection.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+  description: "A directed follow edge between two contact identities, governing visibility and interaction permissions within the contacts surface.",
+  primaryKeyPropertyApiName: "relationshipId",
+  titlePropertyApiName: "relationshipId",
   implementsInterfaces: interfaceMapping,
   properties: {
+    relationshipId: str(),
+    sourceIdentityId: str(),
+    targetIdentityId: str(),
+    establishedAt: ts(),
+    revokedAt: ts(),
+    isRevoked: bool(),
     entityId: str(),
-    followCount: int(),
-    isActive: bool(),
-    statusLabel: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSurfaceArtifact = defineObject({
-  apiName: "SurfaceArtifact",
-  displayName: "Surface Artifact",
-  pluralDisplayName: "Surface Artifacts",
-  description: "A compiled WASM or EDN surface definition used to render the contacts UI within the AWAI platform.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    artifactPath: str(),
-    buildVersion: str(),
-    isPublished: bool(),
-    compiledAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objPublicationRecord = defineObject({
-  apiName: "PublicationRecord",
-  displayName: "Publication Record",
-  pluralDisplayName: "Publication Records",
-  description: "Provenance metadata for a published surface artifact, including publication target and integrity hashes.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    publicationTarget: str(),
-    integrityHash: str(),
-    publishedAt: ts(),
-    rollbackAvailable: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -175,20 +182,50 @@ export const objMcpComponent = defineObject({
   apiName: "McpComponent",
   displayName: "MCP Component",
   pluralDisplayName: "MCP Components",
-  description: "A Model Context Protocol component that exposes contacts data through an XRPC proxy interface.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+  description: "A Model Context Protocol component deployed within the contacts surface, providing tooling and agent capabilities.",
+  primaryKeyPropertyApiName: "componentId",
+  titlePropertyApiName: "componentId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
+    componentId: str(),
     componentName: str(),
-    proxyEndpoint: str(),
-    requestCount: int(),
-    lastDeployedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    deploymentTimestamp: ts(),
+    isDeployed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objSurfaceArtifact = defineObject({
+  apiName: "SurfaceArtifact",
+  displayName: "Surface Artifact",
+  pluralDisplayName: "Surface Artifacts",
+  description: "A compiled or published artifact representing the contacts surface, including WASM modules and EDN surface definitions.",
+  primaryKeyPropertyApiName: "artifactId",
+  titlePropertyApiName: "artifactId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    artifactId: str(),
+    artifactPath: str(),
+    buildTimestamp: ts(),
+    isPublished: bool(),
+    artifactSizeBytes: int(),
+    componentId: str(),
+    eventId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -198,27 +235,56 @@ export const objMigrationEvent = defineObject({
   apiName: "MigrationEvent",
   displayName: "Migration Event",
   pluralDisplayName: "Migration Events",
-  description: "A record of schema or data migration applied to the contacts ontology during a wave transition.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+  description: "A recorded event in the migration pipeline, tracking schema or data transitions between ontology versions.",
+  primaryKeyPropertyApiName: "eventId",
+  titlePropertyApiName: "eventId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
+    eventId: str(),
     migrationScript: str(),
-    waveNumber: int(),
-    isReversible: bool(),
     executedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isExecuted: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkIdentityFollows = defineLink({
-  apiName: "identityFollows",
+export const objPublicationRecord = defineObject({
+  apiName: "PublicationRecord",
+  displayName: "Publication Record",
+  pluralDisplayName: "Publication Records",
+  description: "A record tracking the publication of a surface artifact or MCP component to the contacts surface environment.",
+  primaryKeyPropertyApiName: "publicationId",
+  titlePropertyApiName: "publicationId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    publicationId: str(),
+    publishedAt: ts(),
+    isPublished: bool(),
+    publicationDigest: str(),
+    publicationChannel: str(),
+    artifactId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkContactIdentityHasFollowRelationship = defineLink({
+  apiName: "contactIdentityHasFollowRelationship",
   one: {
     object: objContactIdentity,
     metadata: {
@@ -240,8 +306,31 @@ export const linkIdentityFollows = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSurfaceHasPublication = defineLink({
-  apiName: "surfaceHasPublication",
+export const linkMcpComponentHasSurfaceArtifact = defineLink({
+  apiName: "mcpComponentHasSurfaceArtifact",
+  one: {
+    object: objMcpComponent,
+    metadata: {
+      apiName: "surfaceArtifacts",
+      displayName: "surfaceArtifacts",
+      pluralDisplayName: "surfaceArtifacts",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSurfaceArtifact,
+    metadata: {
+      apiName: "hostingComponent",
+      displayName: "hostingComponent",
+      pluralDisplayName: "hostingComponent",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "componentId",
+});
+
+export const linkSurfaceArtifactHasPublicationRecord = defineLink({
+  apiName: "surfaceArtifactHasPublicationRecord",
   one: {
     object: objSurfaceArtifact,
     metadata: {
@@ -254,152 +343,95 @@ export const linkSurfaceHasPublication = defineLink({
   toMany: {
     object: objPublicationRecord,
     metadata: {
-      apiName: "sourceSurface",
-      displayName: "sourceSurface",
-      pluralDisplayName: "sourceSurface",
+      apiName: "publishedArtifact",
+      displayName: "publishedArtifact",
+      pluralDisplayName: "publishedArtifact",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "artifactId",
 });
 
-export const linkMcpServesSurface = defineLink({
-  apiName: "mcpServesSurface",
-  one: {
-    object: objMcpComponent,
-    metadata: {
-      apiName: "servedSurfaces",
-      displayName: "servedSurfaces",
-      pluralDisplayName: "servedSurfaces",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objSurfaceArtifact,
-    metadata: {
-      apiName: "servingComponent",
-      displayName: "servingComponent",
-      pluralDisplayName: "servingComponent",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkMigrationAffectsSurface = defineLink({
-  apiName: "migrationAffectsSurface",
+export const linkMigrationEventAffectsSurfaceArtifact = defineLink({
+  apiName: "migrationEventAffectsSurfaceArtifact",
   one: {
     object: objMigrationEvent,
     metadata: {
-      apiName: "affectedSurfaces",
-      displayName: "affectedSurfaces",
-      pluralDisplayName: "affectedSurfaces",
+      apiName: "affectedArtifacts",
+      displayName: "affectedArtifacts",
+      pluralDisplayName: "affectedArtifacts",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSurfaceArtifact,
     metadata: {
-      apiName: "sourceMigration",
-      displayName: "sourceMigration",
-      pluralDisplayName: "sourceMigration",
+      apiName: "triggeringEvent",
+      displayName: "triggeringEvent",
+      pluralDisplayName: "triggeringEvent",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "eventId",
 });
 
-export const linkIdentityHasComponent = defineLink({
-  apiName: "identityHasComponent",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "networkAwaiAppContactsToRepositoryAnchor",
   one: {
-    object: objContactIdentity,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "ownedComponents",
-      displayName: "ownedComponents",
-      pluralDisplayName: "ownedComponents",
+      apiName: "networkAwaiAppContactsGovernedRecords",
+      displayName: "networkAwaiAppContactsGovernedRecords",
+      pluralDisplayName: "networkAwaiAppContactsGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objMcpComponent,
+    object: objContactIdentity,
     metadata: {
-      apiName: "ownerIdentity",
-      displayName: "ownerIdentity",
-      pluralDisplayName: "ownerIdentity",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "networkAwaiAppContactsToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "networkAwaiAppContactsDomainItems",
+      displayName: "networkAwaiAppContactsDomainItems",
+      pluralDisplayName: "networkAwaiAppContactsDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objContactIdentity,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterContactIdentity = defineCreateObjectAction({
   objectType: objContactIdentity,
   apiName: "register-contact-identity",
   displayName: "Register Contact Identity",
-  description: "Creates a new ContactIdentity record with handle, DID, and initial verification state.",
+  description: "Registers a new contact identity in the network with a unique handle, setting initial trust score and activation status.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     handle: reqStr(),
-    did: reqStr(),
-    verificationStatus: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionPublishSurfaceArtifact = defineCreateObjectAction({
-  objectType: objSurfaceArtifact,
-  apiName: "publish-surface-artifact",
-  displayName: "Publish Surface Artifact",
-  description: "Marks a SurfaceArtifact as published and triggers creation of a linked PublicationRecord.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    artifactPath: reqStr(),
-    buildVersion: reqStr(),
-    isPublished: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionDeployMcpComponent = defineCreateObjectAction({
-  objectType: objMcpComponent,
-  apiName: "deploy-mcp-component",
-  displayName: "Deploy MCP Component",
-  description: "Updates the proxy endpoint and increments the deployment timestamp for an MCP component.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    componentName: reqStr(),
-    proxyEndpoint: reqStr(),
-    requestCount: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionExecuteMigrationEvent = defineCreateObjectAction({
-  objectType: objMigrationEvent,
-  apiName: "execute-migration-event",
-  displayName: "Execute Migration Event",
-  description: "Records the execution of a migration script against the contacts ontology for the specified wave.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    migrationScript: reqStr(),
-    waveNumber: reqInt(),
-    isReversible: reqBool(),
+    registrationTimestamp: reqTs(),
+    isActive: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -412,13 +444,70 @@ export const actionRevokeFollowRelationship = defineCreateObjectAction({
   objectType: objFollowRelationship,
   apiName: "revoke-follow-relationship",
   displayName: "Revoke Follow Relationship",
-  description: "Sets the isActive property to false on a FollowRelationship, removing the social connection.",
+  description: "Revokes an existing follow relationship between two contact identities, recording the revocation timestamp.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    followCount: reqInt(),
-    isActive: reqBool(),
-    statusLabel: reqStr(),
+    relationshipId: reqStr(),
+    sourceIdentityId: reqStr(),
+    targetIdentityId: reqStr(),
+    establishedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionDeployMcpComponent = defineCreateObjectAction({
+  objectType: objMcpComponent,
+  apiName: "deploy-mcp-component",
+  displayName: "Deploy MCP Component",
+  description: "Deploys a new MCP component to the contacts surface environment, validating the component digest and setting egress posture.",
+  status: "active",
+  parameterConfiguration: {
+    componentId: reqStr(),
+    componentName: reqStr(),
+    deploymentTimestamp: reqTs(),
+    isDeployed: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionPublishSurfaceArtifact = defineCreateObjectAction({
+  objectType: objSurfaceArtifact,
+  apiName: "publish-surface-artifact",
+  displayName: "Publish Surface Artifact",
+  description: "Publishes a compiled surface artifact to the target environment, creating an associated publication record.",
+  status: "active",
+  parameterConfiguration: {
+    artifactId: reqStr(),
+    artifactPath: reqStr(),
+    buildTimestamp: reqTs(),
+    isPublished: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionExecuteMigrationEvent = defineCreateObjectAction({
+  objectType: objMigrationEvent,
+  apiName: "execute-migration-event",
+  displayName: "Execute Migration Event",
+  description: "Executes a migration event against the ontology, transitioning schema state according to the governed execution mode.",
+  status: "active",
+  parameterConfiguration: {
+    eventId: reqStr(),
+    migrationScript: reqStr(),
+    executedAt: reqTs(),
+    isExecuted: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

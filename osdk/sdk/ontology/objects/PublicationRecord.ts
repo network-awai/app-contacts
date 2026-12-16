@@ -17,23 +17,39 @@ import type {
 
 export namespace PublicationRecord {
   export type PropertyKeys =
+    | 'artifactId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'integrityHash'
-    | 'publicationTarget'
+    | 'isPublished'
+    | 'ontologyVerificationState'
+    | 'publicationChannel'
+    | 'publicationDigest'
+    | 'publicationId'
     | 'publishedAt'
-    | 'rollbackAvailable'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceSurface: $SingleLinkAccessor<SurfaceArtifact>;
+    readonly publishedArtifact: $SingleLinkAccessor<SurfaceArtifact>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ArtifactId'
+     */
+    readonly artifactId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,12 +65,6 @@ export namespace PublicationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -67,15 +77,33 @@ export namespace PublicationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IntegrityHash'
+     *   display name: 'IsPublished'
      */
-    readonly integrityHash: $PropType['string'] | undefined;
+    readonly isPublished: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublicationTarget'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly publicationTarget: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublicationChannel'
+     */
+    readonly publicationChannel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublicationDigest'
+     */
+    readonly publicationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublicationId'
+     */
+    readonly publicationId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -85,9 +113,9 @@ export namespace PublicationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'RollbackAvailable'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly rollbackAvailable: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +149,16 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'PublicationRecord';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'publicationId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: PublicationRecord.ObjectSet;
     props: PublicationRecord.Props;
     linksType: PublicationRecord.Links;
     strictProps: PublicationRecord.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'publicationId';
     apiName: 'PublicationRecord';
-    description: 'Provenance metadata for a published surface artifact, including publication target and integrity hashes.';
+    description: 'A record tracking the publication of a surface artifact or MCP component to the contacts surface environment.';
     displayName: 'Publication Record';
     icon: {
       type: 'blueprint';
@@ -139,18 +167,30 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceSurface: $ObjectMetadata.Link<SurfaceArtifact, false>;
+      publishedArtifact: $ObjectMetadata.Link<SurfaceArtifact, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'publicationId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ArtifactId'
+       */
+      artifactId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,12 +206,6 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -184,15 +218,33 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntegrityHash'
+       *   display name: 'IsPublished'
        */
-      integrityHash: $PropertyDef<'string', 'nullable', 'single'>;
+      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublicationTarget'
+       *   display name: 'OntologyVerificationState'
        */
-      publicationTarget: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublicationChannel'
+       */
+      publicationChannel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublicationDigest'
+       */
+      publicationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublicationId'
+       */
+      publicationId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +254,9 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RollbackAvailable'
+       *   display name: 'RepositoryAnchorId'
        */
-      rollbackAvailable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +272,7 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.PublicationRecord';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'publicationId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +282,7 @@ export const PublicationRecord = {
   type: 'object',
   apiName: 'PublicationRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'publicationId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.PublicationRecord',

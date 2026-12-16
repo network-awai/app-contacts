@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace revokeFollowRelationship {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -26,8 +32,14 @@ export namespace revokeFollowRelationship {
     entityId: {
       displayName: 'EntityId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
+    };
+    establishedAt: {
+      displayName: 'EstablishedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -35,26 +47,50 @@ export namespace revokeFollowRelationship {
       nullable: false;
       type: 'string';
     };
-    followCount: {
-      displayName: 'FollowCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    isRevoked: {
+      displayName: 'IsRevoked';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    statusLabel: {
-      displayName: 'StatusLabel';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    relationshipId: {
+      displayName: 'RelationshipId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    revokedAt: {
+      displayName: 'RevokedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    sourceIdentityId: {
+      displayName: 'SourceIdentityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetIdentityId: {
+      displayName: 'TargetIdentityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -74,24 +110,36 @@ export namespace revokeFollowRelationship {
   };
 
   /**
-   * Sets the isActive property to false on a FollowRelationship, removing the social connection.
+   * Revokes an existing follow relationship between two contact identities, recording the revocation timestamp.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
+    readonly entityId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly establishedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly followCount: ActionParam.PrimitiveType<'integer'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
+    readonly isRevoked?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly statusLabel: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly relationshipId: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly revokedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly sourceIdentityId: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetIdentityId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -101,7 +149,7 @@ export namespace revokeFollowRelationship {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets the isActive property to false on a FollowRelationship, removing the social connection.
+     * Revokes an existing follow relationship between two contact identities, recording the revocation timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: revokeFollowRelationship.Params,
@@ -116,27 +164,33 @@ export namespace revokeFollowRelationship {
 }
 
 /**
- * Sets the isActive property to false on a FollowRelationship, removing the social connection.
+ * Revokes an existing follow relationship between two contact identities, recording the revocation timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"string">} [entityId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} establishedAt
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} followCount
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isActive
- * @param {ActionParam.PrimitiveType<"string">} statusLabel
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRevoked]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} relationshipId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [revokedAt]
+ * @param {ActionParam.PrimitiveType<"string">} sourceIdentityId
+ * @param {ActionParam.PrimitiveType<"string">} targetIdentityId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface revokeFollowRelationship extends ActionDefinition<revokeFollowRelationship.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'revokeFollowRelationship';
-    description: 'Sets the isActive property to false on a FollowRelationship, removing the social connection.';
+    description: 'Revokes an existing follow relationship between two contact identities, recording the revocation timestamp.';
     displayName: 'Revoke Follow Relationship';
     modifiedEntities: {
       FollowRelationship: {
