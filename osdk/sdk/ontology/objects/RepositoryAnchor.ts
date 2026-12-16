@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { McpComponent } from './McpComponent.js';
+import type { ContactIdentity } from './ContactIdentity.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,7 +19,7 @@ export namespace RepositoryAnchor {
   export type PropertyKeys = 'org' | 'repoId' | 'verificationState';
 
   export interface Links {
-    readonly networkAwaiAppRenrakusakiGovernedRecords: McpComponent.ObjectSet;
+    readonly renrakusakiContactsGovernedRecords: ContactIdentity.ObjectSet;
   }
 
   export interface Props {
@@ -82,7 +82,7 @@ export interface RepositoryAnchor extends $ObjectTypeDefinition {
     interfaceMap: {};
     inverseInterfaceMap: {};
     links: {
-      networkAwaiAppRenrakusakiGovernedRecords: $ObjectMetadata.Link<McpComponent, true>;
+      renrakusakiContactsGovernedRecords: $ObjectMetadata.Link<ContactIdentity, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'repoId';

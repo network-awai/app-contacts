@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Person } from './Person.js';
+import type { ContactIdentity } from './ContactIdentity.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,13 +16,32 @@ import type {
 } from '@osdk/client';
 
 export namespace Organization {
-  export type PropertyKeys = 'createdAt' | 'department' | 'domain' | 'name' | 'organizationId' | 'updatedAt';
+  export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'createdAt'
+    | 'egressPermitted'
+    | 'entityId'
+    | 'executionMode'
+    | 'governanceStatus'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'orgName'
+    | 'orgType'
+    | 'repositoryAnchorId'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly people: Person.ObjectSet;
+    readonly affiliatedOrganization: $SingleLinkAccessor<ContactIdentity>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -32,33 +51,69 @@ export namespace Organization {
     /**
      *   property status: active
      *
-     *   display name: 'Department'
+     *   display name: 'EgressPermitted'
      */
-    readonly department: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Domain'
+     *   display name: 'EntityId'
      */
-    readonly domain: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Name'
+     *   display name: 'ExecutionMode'
      */
-    readonly name: $PropType['string'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrganizationId'
+     *   display name: 'GovernanceStatus'
      */
-    readonly organizationId: $PropType['string'];
+    readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsActive'
+     */
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OrgName'
+     */
+    readonly orgName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OrgType'
+     */
+    readonly orgType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -80,16 +135,16 @@ export interface Organization extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'Organization';
-  primaryKeyApiName: 'organizationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: Organization.ObjectSet;
     props: Organization.Props;
     linksType: Organization.Links;
     strictProps: Organization.StrictProps;
-    requiredProps: 'organizationId';
+    requiredProps: 'entityId';
     apiName: 'Organization';
-    description: 'A company or organization people belong to.';
+    description: 'An organizational entity that can be associated with contact identities for grouping and affiliation purposes.';
     displayName: 'Organization';
     icon: {
       type: 'blueprint';
@@ -97,15 +152,25 @@ export interface Organization extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
-      people: $ObjectMetadata.Link<Person, true>;
+      affiliatedOrganization: $ObjectMetadata.Link<ContactIdentity, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'organizationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -115,37 +180,73 @@ export interface Organization extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Department'
+       *   display name: 'EgressPermitted'
        */
-      department: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Domain'
+       *   display name: 'EntityId'
        */
-      domain: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Name'
+       *   display name: 'ExecutionMode'
        */
-      name: $PropertyDef<'string', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrganizationId'
+       *   display name: 'GovernanceStatus'
        */
-      organizationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsActive'
+       */
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OrgName'
+       */
+      orgName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OrgType'
+       */
+      orgType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.Organization';
     status: 'ACTIVE';
-    titleProperty: 'name';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -155,7 +256,7 @@ export const Organization = {
   type: 'object',
   apiName: 'Organization',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'organizationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.Organization',

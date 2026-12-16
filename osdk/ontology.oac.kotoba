@@ -2,130 +2,136 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology network.awai.networkawaiappcontacts.ontology
+(ontology network.awai.renrakusakicontacts.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
   (:verification-state :hypothesis)
   (:as-of "2026-12-16")
   (:authority "network-awai/app-renrakusaki")
-  (:iri-base "https://itonami.cloud/ns/network-awai-app-renrakusaki#")
+  (:iri-base "https://itonami.cloud/ns/renrakusaki-contacts#")
   (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :network-awai-app-renrakusaki/ContactIdentity
+  (class :renrakusaki-contacts/ContactIdentity
     (:extends [:kotoba/Resource])
     (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
     (:verification-state :hypothesis)
-    (:primary-key :network-awai-app-renrakusaki/entityId)
-    (:required [:network-awai-app-renrakusaki/entityId :network-awai-app-renrakusaki/handle :network-awai-app-renrakusaki/registrationTimestamp :network-awai-app-renrakusaki/isActive :network-awai-app-renrakusaki/trustScore])
-    (:invariant "A ContactIdentity must have a unique entityId and cannot be re-registered once revoked; trustScore must remain within [0.0, 1.0].")
-    (:meaning "governs the lifecycle and trust posture of a registered contact identity within the network"))
+    (:primary-key :renrakusaki-contacts/entityId)
+    (:required [:renrakusaki-contacts/entityId :renrakusaki-contacts/displayName :renrakusaki-contacts/isActive :renrakusaki-contacts/trustLevel])
+    (:invariant "A ContactIdentity in trashed state must not have any active TransmissionConsent or FollowRelationship records.")
+    (:meaning "governs the state transitions of a ContactIdentity from creation through active, archived, and trashed states"))
 
-  (class :network-awai-app-renrakusaki/FollowRelationship
+  (class :renrakusaki-contacts/Organization
     (:extends [:kotoba/Resource])
     (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
     (:verification-state :hypothesis)
-    (:primary-key :network-awai-app-renrakusaki/relationshipId)
-    (:required [:network-awai-app-renrakusaki/relationshipId :network-awai-app-renrakusaki/sourceIdentityId :network-awai-app-renrakusaki/targetIdentityId :network-awai-app-renrakusaki/establishedAt :network-awai-app-renrakusaki/revokedAt :network-awai-app-renrakusaki/isRevoked :network-awai-app-renrakusaki/entityId])
-    (:invariant "A FollowRelationship cannot be both isRevoked=true and have a null revokedAt; sourceIdentityId must differ from targetIdentityId.")
-    (:meaning "governs directed follow edges between identities and enforces revocation semantics"))
+    (:primary-key :renrakusaki-contacts/entityId)
+    (:required [:renrakusaki-contacts/entityId :renrakusaki-contacts/orgName :renrakusaki-contacts/orgType :renrakusaki-contacts/isActive])
+    (:invariant "A revoked TransmissionConsent must have isRevoked=true and no active ContactShare records referencing it.")
+    (:meaning "enforces that once a TransmissionConsent is revoked, no new ContactShare records can be created for that consent scope"))
 
-  (class :network-awai-app-renrakusaki/McpComponent
+  (class :renrakusaki-contacts/ContactGroup
     (:extends [:kotoba/Resource])
     (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
     (:verification-state :hypothesis)
-    (:primary-key :network-awai-app-renrakusaki/componentId)
-    (:required [:network-awai-app-renrakusaki/componentId :network-awai-app-renrakusaki/componentName :network-awai-app-renrakusaki/deploymentTimestamp :network-awai-app-renrakusaki/isDeployed])
-    (:invariant "A McpComponent with egressPermitted=false must not have any associated SurfaceArtifact with outbound network dependencies.")
-    (:meaning "governs deployment and egress posture of MCP components within the governed surface"))
+    (:primary-key :renrakusaki-contacts/entityId)
+    (:required [:renrakusaki-contacts/entityId :renrakusaki-contacts/groupName :renrakusaki-contacts/memberCount :renrakusaki-contacts/isArchived])
+    (:invariant "The memberCount property of a ContactGroup must equal the count of linked ContactIdentity records through the identityInGroup link.")
+    (:meaning "ensures that ContactGroup member counts remain consistent with actual GroupMembership links"))
 
-  (class :network-awai-app-renrakusaki/SurfaceArtifact
+  (class :renrakusaki-contacts/TransmissionConsent
     (:extends [:kotoba/Resource])
     (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
     (:verification-state :hypothesis)
-    (:primary-key :network-awai-app-renrakusaki/artifactId)
-    (:required [:network-awai-app-renrakusaki/artifactId :network-awai-app-renrakusaki/artifactPath :network-awai-app-renrakusaki/buildTimestamp :network-awai-app-renrakusaki/isPublished :network-awai-app-renrakusaki/artifactSizeBytes :network-awai-app-renrakusaki/componentId :network-awai-app-renrakusaki/eventId])
-    (:invariant "A SurfaceArtifact with isPublished=true must have at least one associated PublicationRecord with isPublished=true.")
-    (:meaning "governs the build and publication lifecycle of surface artifacts"))
+    (:primary-key :renrakusaki-contacts/entityId)
+    (:required [:renrakusaki-contacts/entityId :renrakusaki-contacts/consentScope :renrakusaki-contacts/grantedAt :renrakusaki-contacts/expiresAt :renrakusaki-contacts/isRevoked])
+    (:invariant "If a FollowRelationship has isReversed=true, a corresponding reverse FollowRelationship must exist between the same two ContactIdentity reco")
+    (:meaning "validates whether a follow relationship is correctly marked as mutual or one-directional"))
 
-  (class :network-awai-app-renrakusaki/MigrationEvent
+  (class :renrakusaki-contacts/FollowRelationship
     (:extends [:kotoba/Resource])
     (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
     (:verification-state :hypothesis)
-    (:primary-key :network-awai-app-renrakusaki/eventId)
-    (:required [:network-awai-app-renrakusaki/eventId :network-awai-app-renrakusaki/migrationScript :network-awai-app-renrakusaki/executedAt :network-awai-app-renrakusaki/isExecuted])
-    (:invariant "A MigrationEvent with executionMode='VALIDATE_ONLY' must have isExecuted=false; only VALIDATE_AND_EXECUTE mode permits isExecuted=true.")
-    (:meaning "governs schema transition events and their execution mode binding"))
+    (:primary-key :renrakusaki-contacts/entityId)
+    (:required [:renrakusaki-contacts/entityId :renrakusaki-contacts/followerId :renrakusaki-contacts/followedId :renrakusaki-contacts/isReversed])
+    (:invariant "A ContactIdentity can be affiliated with at most one active Organization at any given time.")
+    (:meaning "restricts which ContactIdentity records can be affiliated with which Organization based on type compatibility"))
 
-  (class :network-awai-app-renrakusaki/PublicationRecord
+  (class :renrakusaki-contacts/ContactShare
     (:extends [:kotoba/Resource])
     (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
     (:verification-state :hypothesis)
-    (:primary-key :network-awai-app-renrakusaki/publicationId)
-    (:required [:network-awai-app-renrakusaki/publicationId :network-awai-app-renrakusaki/publishedAt :network-awai-app-renrakusaki/isPublished :network-awai-app-renrakusaki/publicationDigest :network-awai-app-renrakusaki/publicationChannel :network-awai-app-renrakusaki/artifactId])
-    (:invariant "A PublicationRecord must have a non-null publishedAt timestamp and a valid publicationDigest matching the source artifact content.")
-    (:meaning "governs the audit trail of artifact and component publications"))
+    (:primary-key :renrakusaki-contacts/entityId)
+    (:required [:renrakusaki-contacts/entityId :renrakusaki-contacts/sharedBy :renrakusaki-contacts/sharedWith :renrakusaki-contacts/sharedAt :renrakusaki-contacts/isRevoked])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record tracking when and to whom a contact identity's data has been shared for audit and revocation purposes."))
 
-  (relation :network-awai-app-renrakusaki/contactIdentityHasFollowRelationship
-    (:from :network-awai-app-renrakusaki/ContactIdentity)
-    (:to :network-awai-app-renrakusaki/FollowRelationship)
-    (:foreign-key :network-awai-app-renrakusaki/entityId))
+  (relation :renrakusaki-contacts/identityBelongsToOrganization
+    (:from :renrakusaki-contacts/ContactIdentity)
+    (:to :renrakusaki-contacts/Organization)
+    (:foreign-key :renrakusaki-contacts/entityId))
 
-  (relation :network-awai-app-renrakusaki/mcpComponentHasSurfaceArtifact
-    (:from :network-awai-app-renrakusaki/McpComponent)
-    (:to :network-awai-app-renrakusaki/SurfaceArtifact)
-    (:foreign-key :network-awai-app-renrakusaki/componentId))
+  (relation :renrakusaki-contacts/identityInGroup
+    (:from :renrakusaki-contacts/ContactIdentity)
+    (:to :renrakusaki-contacts/ContactGroup)
+    (:foreign-key :renrakusaki-contacts/entityId))
 
-  (relation :network-awai-app-renrakusaki/surfaceArtifactHasPublicationRecord
-    (:from :network-awai-app-renrakusaki/SurfaceArtifact)
-    (:to :network-awai-app-renrakusaki/PublicationRecord)
-    (:foreign-key :network-awai-app-renrakusaki/artifactId))
+  (relation :renrakusaki-contacts/identityHasConsent
+    (:from :renrakusaki-contacts/ContactIdentity)
+    (:to :renrakusaki-contacts/TransmissionConsent)
+    (:foreign-key :renrakusaki-contacts/entityId))
 
-  (relation :network-awai-app-renrakusaki/migrationEventAffectsSurfaceArtifact
-    (:from :network-awai-app-renrakusaki/MigrationEvent)
-    (:to :network-awai-app-renrakusaki/SurfaceArtifact)
-    (:foreign-key :network-awai-app-renrakusaki/eventId))
+  (relation :renrakusaki-contacts/identitySharedVia
+    (:from :renrakusaki-contacts/ContactIdentity)
+    (:to :renrakusaki-contacts/ContactShare)
+    (:foreign-key :renrakusaki-contacts/entityId))
 
-  (cross-relation :network-awai-app-renrakusaki/networkAwaiAppRenrakusakiToRepositoryAnchor
-    (:from :network-awai-app-renrakusaki/ContactIdentity)
+  (cross-relation :renrakusaki-contacts/renrakusakiContactsToRepositoryAnchor
+    (:from :renrakusaki-contacts/ContactIdentity)
     (:target-ontology "west-manifest.governance-core")
     (:to :gov/RepositoryAnchor)
-    (:foreign-key :network-awai-app-renrakusaki/repositoryAnchorId))
+    (:foreign-key :renrakusaki-contacts/repositoryAnchorId))
 
-  (cross-relation :network-awai-app-renrakusaki/networkAwaiAppRenrakusakiToCanonicalParent
-    (:from :network-awai-app-renrakusaki/ContactIdentity)
+  (cross-relation :renrakusaki-contacts/renrakusakiContactsToCanonicalParent
+    (:from :renrakusaki-contacts/ContactIdentity)
     (:target-ontology "itonami.oac.keisan.shushu")
     (:to :oac/SekaiShushuDomain)
-    (:foreign-key :network-awai-app-renrakusaki/canonicalTargetId))
+    (:foreign-key :renrakusaki-contacts/canonicalTargetId))
 
-  (action :network-awai-app-renrakusaki/register-contact-identity
-    (:target :network-awai-app-renrakusaki/ContactIdentity)
+  (action :renrakusaki-contacts/create-contact-identity
+    (:target :renrakusaki-contacts/ContactIdentity)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new contact identity in the network with a unique handle, setting initial trust score and activation status."))
+    (:meaning "Creates a new contact identity record with required display name and initial trust level."))
 
-  (action :network-awai-app-renrakusaki/revoke-follow-relationship
-    (:target :network-awai-app-renrakusaki/FollowRelationship)
+  (action :renrakusaki-contacts/update-contact-identity
+    (:target :renrakusaki-contacts/ContactIdentity)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Revokes an existing follow relationship between two contact identities, recording the revocation timestamp."))
+    (:meaning "Modifies mutable properties of an existing contact identity including display name and trust level."))
 
-  (action :network-awai-app-renrakusaki/deploy-mcp-component
-    (:target :network-awai-app-renrakusaki/McpComponent)
+  (action :renrakusaki-contacts/grant-transmission-consent
+    (:target :renrakusaki-contacts/TransmissionConsent)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Deploys a new MCP component to the contacts surface environment, validating the component digest and setting egress posture."))
+    (:meaning "Creates a new transmission consent record for a contact identity with specified scope and expiration."))
 
-  (action :network-awai-app-renrakusaki/publish-surface-artifact
-    (:target :network-awai-app-renrakusaki/SurfaceArtifact)
+  (action :renrakusaki-contacts/revoke-transmission-consent
+    (:target :renrakusaki-contacts/TransmissionConsent)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Publishes a compiled surface artifact to the target environment, creating an associated publication record."))
+    (:meaning "Marks an existing transmission consent record as revoked, halting further data transmission."))
 
-  (action :network-awai-app-renrakusaki/execute-migration-event
-    (:target :network-awai-app-renrakusaki/MigrationEvent)
+  (action :renrakusaki-contacts/share-contact-identity
+    (:target :renrakusaki-contacts/ContactShare)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Executes a migration event against the ontology, transitioning schema state according to the governed execution mode."))
+    (:meaning "Initiates a share of a contact identity's data to another identity, creating an auditable share record."))
+
+  (action :renrakusaki-contacts/revoke-contact-share
+    (:target :renrakusaki-contacts/ContactShare)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Revokes a previously initiated contact share, marking the share record as revoked."))
 
 )
