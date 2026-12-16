@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "NODE_ENV=production vite build",
     "osdk:install": "pnpm --dir osdk install --frozen-lockfile",
     "check:osdk": "pnpm --dir osdk run check",
     "build:sdk": "pnpm --dir osdk run build-sdk",
