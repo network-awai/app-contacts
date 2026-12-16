@@ -72,12 +72,12 @@ export interface ActionContext {
   readonly now: string;
 }
 
-export interface SideEdit {
-  readonly type: "modify";
-  readonly objectType: string;
-  readonly primaryKey: string;
-  readonly set: Readonly<Record<string, unknown>>;
-}
+export type SideEdit =
+  | { readonly type: "modify"; readonly objectType: string; readonly primaryKey: string; readonly set: Readonly<Record<string, unknown>> }
+  | { readonly type: "delete"; readonly objectType: string; readonly primaryKey: string };
+
+/** Static `set` value replaced by the execution time (emitted as a Maker currentTime mapping). */
+export const NOW = "$now" as const;
 
 export interface ActionSpec {
   readonly apiName: string;
@@ -89,8 +89,10 @@ export interface ActionSpec {
   readonly params?: readonly string[];
   /** modify: parameters that must be supplied. */
   readonly requiredParams?: readonly string[];
-  /** Static values written on execute (e.g. { state: "archived" }). */
+  /** Static values written on execute (e.g. { state: "archived" }); NOW = execution time. */
   readonly set?: Readonly<Record<string, unknown>>;
+  /** Fields computed from other objects (function-backed action semantics); validated like parameters. */
+  readonly derive?: (ctx: ActionContext) => Readonly<Record<string, unknown>>;
   /** External transmission (send / invite / share outside): gated by the KOTOBA-164 consent scope rule. */
   readonly externalTransmission?: {
     readonly recipientParams: readonly string[];
@@ -413,11 +415,6 @@ export function createUserRuntime(model: UserModel, options: UserRuntimeOptions 
     }
     if (action.kind === "create") {
       if (existing) failures.push(`DUPLICATE_PRIMARY_KEY: ${object.apiName}(${pk})`);
-      for (const [name, spec] of Object.entries(object.properties)) {
-        if (spec.required && name !== object.primaryKey && !spec.system && params[name] === undefined && action.set?.[name] === undefined) {
-          failures.push(`MISSING_REQUIRED: "${name}"`);
-        }
-      }
     } else {
       if (!existing) failures.push(`OBJECT_NOT_FOUND: ${object.apiName}(${pk})`);
       for (const name of action.requiredParams ?? []) {
@@ -431,8 +428,28 @@ export function createUserRuntime(model: UserModel, options: UserRuntimeOptions 
       failures.push(...refFailures(name, spec, value));
     }
     const ctx: ActionContext = { params, existing, store: view, now };
-    if (failures.length === 0 && action.rule) failures.push(...action.rule(ctx));
-    failures.push(...consentFailures(action, rawParams, now));
+    const deriveRan = failures.length === 0 && Boolean(action.derive);
+    const derived = deriveRan ? action.derive!(ctx) : {};
+    for (const [name, value] of Object.entries(derived)) {
+      const spec = object.properties[name];
+      if (!spec) {
+        failures.push(`DERIVED_UNKNOWN_PROPERTY: "${name}"`);
+        continue;
+      }
+      if (value === undefined || value === null) continue;
+      checkValue(name, spec, value, failures);
+      failures.push(...refFailures(name, spec, value));
+    }
+    if (action.kind === "create" && (deriveRan || !action.derive)) {
+      for (const [name, spec] of Object.entries(object.properties)) {
+        if (!spec.required || name === object.primaryKey) continue;
+        if (params[name] === undefined && action.set?.[name] === undefined && derived[name] === undefined) {
+          failures.push(`MISSING_REQUIRED: "${name}"`);
+        }
+      }
+    }
+    if (failures.length === 0 && action.rule) failures.push(...action.rule({ ...ctx, params: { ...derived, ...params } }));
+    failures.push(...consentFailures(action, { ...derived, ...rawParams }, now));
 
     if (mode === "VALIDATE_AND_EXECUTE") {
       if (typeof providedDigest !== "string" || providedDigest !== digest) {
@@ -458,7 +475,8 @@ export function createUserRuntime(model: UserModel, options: UserRuntimeOptions 
       const timestamps: Record<string, unknown> = {};
       if (object.properties.updatedAt) timestamps.updatedAt = now;
       if (action.kind === "create" && object.properties.createdAt) timestamps.createdAt = now;
-      record = { ...(existing ?? {}), ...params, ...(action.set ?? {}), ...timestamps };
+      const setValues = Object.fromEntries(Object.entries(action.set ?? {}).map(([k, v]) => [k, v === NOW ? now : v]));
+      record = { ...(existing ?? {}), ...derived, ...params, ...setValues, ...timestamps };
       stores[object.apiName][pk] = record;
       edits.push({ type: action.kind === "create" ? "addObject" : "modifyObject", objectType: object.apiName, primaryKey: pk });
     }
@@ -468,10 +486,16 @@ export function createUserRuntime(model: UserModel, options: UserRuntimeOptions 
       edits.push({ type: "modifyObject", objectType: "TransmissionConsent", primaryKey: consentId });
     }
     if (action.sideEdits) {
-      for (const edit of action.sideEdits({ ...ctx, record: record ?? existing ?? {} })) {
+      for (const edit of action.sideEdits({ ...ctx, params: { ...derived, ...params }, record: record ?? existing ?? {} })) {
         const target = stores[edit.objectType]?.[edit.primaryKey];
         if (!target) continue;
-        stores[edit.objectType][edit.primaryKey] = { ...target, ...edit.set, ...(target.updatedAt !== undefined ? { updatedAt: now } : {}) };
+        if (edit.type === "delete") {
+          delete stores[edit.objectType][edit.primaryKey];
+          edits.push({ type: "deleteObject", objectType: edit.objectType, primaryKey: edit.primaryKey });
+          continue;
+        }
+        const set = Object.fromEntries(Object.entries(edit.set).map(([k, v]) => [k, v === NOW ? now : v]));
+        stores[edit.objectType][edit.primaryKey] = { ...target, ...set, ...(target.updatedAt !== undefined ? { updatedAt: now } : {}) };
         edits.push({ type: "modifyObject", objectType: edit.objectType, primaryKey: edit.primaryKey });
       }
     }

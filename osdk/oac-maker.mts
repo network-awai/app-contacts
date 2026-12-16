@@ -9,7 +9,7 @@ import {
   defineObject,
   importOntologyEntity,
 } from "@osdk/maker";
-import type { ActionSpec, ObjectSpec, PropSpec, UserModel } from "./oac-kit.mts";
+import { NOW, type ActionSpec, type ObjectSpec, type PropSpec, type UserModel } from "./oac-kit.mts";
 
 type ParamConfig = Record<string, unknown>;
 
@@ -49,7 +49,9 @@ function actionShape(object: ObjectSpec, action: ActionSpec) {
     parameterConfiguration[name] = paramConfig(spec, required);
   }
   const nonParameterMappings: Record<string, unknown> = {};
-  for (const [name, value] of Object.entries(action.set ?? {})) nonParameterMappings[name] = staticValue(value);
+  for (const [name, value] of Object.entries(action.set ?? {})) {
+    nonParameterMappings[name] = value === NOW ? { type: "currentTime" } : staticValue(value);
+  }
   if (object.properties.updatedAt) nonParameterMappings.updatedAt = { type: "currentTime" };
   if (action.kind === "create" && object.properties.createdAt) nonParameterMappings.createdAt = { type: "currentTime" };
   const excludedProperties = props.map(([name]) => name).filter((name) => !params.has(name) && !(name in nonParameterMappings));
@@ -116,9 +118,10 @@ export function emitUserOntology(model: UserModel, declared: Readonly<Record<str
       objectType: handles[a.objectType],
       apiName: a.apiName,
       displayName: a.displayName,
-      description: a.externalTransmission
-        ? `${a.description} [external transmission: KOTOBA-164 explicit-per-action consent required]`
-        : a.description,
+      description:
+        a.description +
+        (a.derive ? " [function-backed: some fields are derived from linked objects]" : "") +
+        (a.externalTransmission ? " [external transmission: KOTOBA-164 explicit-per-action consent required]" : ""),
       status: "active" as const,
     };
     if (a.kind === "delete") {
