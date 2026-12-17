@@ -3,33 +3,19 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createClient, type Client } from "@osdk/client";
 import {
+  ACTION_BINDINGS,
   CREDENTIAL_CARDS_ADR,
   GREEN_CROSS_ADR,
+  OBJECT_TYPE_PRIMARY_KEYS,
   ONTOLOGY_API_NAME,
   ONTOLOGY_NAMESPACE,
   ONTOLOGY_RID,
   REPO_FULL_NAME,
-  REPO_META_ACTION_BINDINGS,
-  REPO_META_OBJECT_TYPE_PRIMARY_KEYS,
-  REPO_META_ONTOLOGY_RID,
   RESERVED_YATAVERSE_PORT,
-  type RepoMetaActionApiName,
+  type ActionApiName,
+  type ExecutionMode,
 } from "./constants.mts";
-import { createUserRuntime, type ExecutionMode, type UserRuntimeOptions } from "./oac-kit.mts";
-import { runQuery } from "./functions.mts";
-import { USER_MODEL } from "./user-model.mts";
 import { $Actions, $Interfaces, $Objects, $ontologyRid } from "./sdk/dist/index.js";
-import { $ontologyRid as $repoMetaOntologyRid } from "./repo-meta/sdk/dist/index.js";
-
-/** User-data runtime (contacts): kit-driven create / modify / delete with fail-closed validation. */
-export function createContactsRuntime(options?: UserRuntimeOptions) {
-  const runtime = createUserRuntime(USER_MODEL, options);
-  return {
-    ...runtime,
-    ontologyRid: $ontologyRid,
-    query: (apiName: string, params: Readonly<Record<string, unknown>>) => runQuery(runtime, apiName, params),
-  };
-}
 
 const osdkDir = import.meta.dirname;
 const SECRET_PATTERNS = [
@@ -57,10 +43,6 @@ const FORBIDDEN_CREDENTIAL_KEYS = new Set([
 ]);
 
 export { $Actions, $Interfaces, $Objects, $ontologyRid };
-
-type ActionApiName = RepoMetaActionApiName;
-const ACTION_BINDINGS = REPO_META_ACTION_BINDINGS;
-const OBJECT_TYPE_PRIMARY_KEYS = REPO_META_OBJECT_TYPE_PRIMARY_KEYS;
 
 export interface ActionReceipt {
   readonly actionApiName: ActionApiName;
@@ -105,15 +87,14 @@ export function assertGreenCrossSafe(params: Record<string, unknown>): void {
   }
 }
 
-/** Repository-management (repo-meta) runtime: governed records for MCP components, artifacts, migrations. */
-export function createRepoMetaRuntime() {
+export function createDomainOsdkRuntime() {
   const stores = new Map<string, Map<string, Record<string, unknown>>>();
   for (const objectType of Object.keys(OBJECT_TYPE_PRIMARY_KEYS)) {
     stores.set(objectType, new Map());
   }
   const receipts: ActionReceipt[] = [];
 
-  const localClient: Client = createClient("http://127.0.0.1:0", $repoMetaOntologyRid, async () => "local-inprocess");
+  const localClient: Client = createClient("http://127.0.0.1:0", $ontologyRid, async () => "local-inprocess");
 
   function executeAction(
     actionApiName: ActionApiName,
@@ -181,8 +162,8 @@ export function createRepoMetaRuntime() {
 
   return {
     repo: REPO_FULL_NAME,
-    ontologyRid: REPO_META_ONTOLOGY_RID,
-    sdkOntologyRid: $repoMetaOntologyRid,
+    ontologyRid: ONTOLOGY_RID,
+    sdkOntologyRid: $ontologyRid,
     namespace: ONTOLOGY_NAMESPACE,
     ontologyApiName: ONTOLOGY_API_NAME,
     reservedYataversePort: RESERVED_YATAVERSE_PORT,
@@ -193,31 +174,46 @@ export function createRepoMetaRuntime() {
   };
 }
 
-type RawOntology = {
-  ontology?: {
-    objectTypes?: Record<string, unknown>;
-    actionTypes?: Record<string, unknown>;
-    linkTypes?: Record<string, unknown>;
-    interfaceTypes?: Record<string, unknown>;
+export function getSchemaSummary() {
+  const ontPath = join(osdkDir, "ontology.json");
+  const raw = JSON.parse(readFileSync(ontPath, "utf8")) as {
+    ontology?: {
+      objectTypes?: Record<string, unknown>;
+      actionTypes?: Record<string, unknown>;
+      linkTypes?: Record<string, unknown>;
+      interfaceTypes?: Record<string, unknown>;
+    };
+    importedOntology?: {
+      objectTypes?: Record<string, unknown>;
+      interfaceTypes?: Record<string, unknown>;
+    };
   };
-  importedOntology?: {
-    objectTypes?: Record<string, unknown>;
-    interfaceTypes?: Record<string, unknown>;
-  };
-};
-
-function summarize(path: string) {
-  const raw = JSON.parse(readFileSync(path, "utf8")) as RawOntology;
   const ont = raw.ontology ?? {};
   const imp = raw.importedOntology ?? {};
-  const crossLinks = Object.entries(ont.linkTypes ?? {})
-    .filter(([, entry]) => {
-      const def = (entry as { linkType?: { definition?: { oneToMany?: { objectTypeRidOneSide?: string; objectTypeRidManySide?: string } } } })
-        .linkType?.definition?.oneToMany;
-      return /\./.test(def?.objectTypeRidOneSide ?? "") || /\./.test(def?.objectTypeRidManySide ?? "");
+  const linkEntries = Object.values(ont.linkTypes ?? {}) as Array<{
+    linkType?: {
+      definition?: {
+        oneToMany?: {
+          objectTypeRidOneSide?: string;
+          objectTypeRidManySide?: string;
+        };
+      };
+    };
+  }>;
+  const crossLinks = linkEntries
+    .filter((entry) => {
+      const oneObj = entry?.linkType?.definition?.oneToMany?.objectTypeRidOneSide ?? "";
+      const manyObj = entry?.linkType?.definition?.oneToMany?.objectTypeRidManySide ?? "";
+      return /^(gov|oac)./.test(oneObj) || /^(gov|oac)./.test(manyObj);
     })
-    .map(([apiName]) => apiName);
+    .map((entry) => entry?.linkType?.definition?.oneToMany?.objectTypeRidOneSide ?? "");
+  const kotobaOacPath = join(osdkDir, "ontology.oac.kotoba");
+  const docsManifestPath = join(osdkDir, "docs-manifest.oac.kotoba");
   return {
+    repo: REPO_FULL_NAME,
+    ontologyRid: ONTOLOGY_RID,
+    ontologyNamespace: ONTOLOGY_NAMESPACE,
+    ontologyApiName: ONTOLOGY_API_NAME,
     objectTypes: Object.keys(ont.objectTypes ?? {}),
     actionTypes: Object.keys(ont.actionTypes ?? {}),
     linkTypes: Object.keys(ont.linkTypes ?? {}),
@@ -225,19 +221,8 @@ function summarize(path: string) {
     importedInterfaceTypes: Object.keys(imp.interfaceTypes ?? {}),
     importedObjectTypes: Object.keys(imp.objectTypes ?? {}),
     crossOntologyLinks: crossLinks,
-  };
-}
-
-export function getSchemaSummary() {
-  return {
-    repo: REPO_FULL_NAME,
-    ontologyRid: ONTOLOGY_RID,
-    ontologyNamespace: ONTOLOGY_NAMESPACE,
-    ontologyApiName: ONTOLOGY_API_NAME,
-    user: { ...summarize(join(osdkDir, "ontology.json")), queryTypes: USER_MODEL.queries.map((q) => q.apiName) },
-    repoMeta: { ontologyRid: REPO_META_ONTOLOGY_RID, ...summarize(join(osdkDir, "repo-meta", "ontology.json")) },
-    kotobaOacPresent: existsSync(join(osdkDir, "ontology.oac.kotoba")),
-    docsManifestPresent: existsSync(join(osdkDir, "docs-manifest.oac.kotoba")),
+    kotobaOacPresent: existsSync(kotobaOacPath),
+    docsManifestPresent: existsSync(docsManifestPath),
     adrs: { greenCross: GREEN_CROSS_ADR, credentialCards: CREDENTIAL_CARDS_ADR },
     reservedYataversePort: RESERVED_YATAVERSE_PORT,
   };

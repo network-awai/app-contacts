@@ -8,7 +8,7 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace deployMcpComponent {
+export namespace shareContactIdentity {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
     canonicalTargetId: {
@@ -17,26 +17,8 @@ export namespace deployMcpComponent {
       nullable: true;
       type: 'string';
     };
-    componentId: {
-      displayName: 'ComponentId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    componentName: {
-      displayName: 'ComponentName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     createdAt: {
       displayName: 'CreatedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    deploymentTimestamp: {
-      displayName: 'DeploymentTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -46,6 +28,12 @@ export namespace deployMcpComponent {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -59,10 +47,10 @@ export namespace deployMcpComponent {
       nullable: false;
       type: 'string';
     };
-    isDeployed: {
-      displayName: 'IsDeployed';
+    isRevoked: {
+      displayName: 'IsRevoked';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
     ontologyVerificationState: {
@@ -75,6 +63,24 @@ export namespace deployMcpComponent {
       displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    sharedAt: {
+      displayName: 'SharedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    sharedBy: {
+      displayName: 'SharedBy';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    sharedWith: {
+      displayName: 'SharedWith';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -92,30 +98,32 @@ export namespace deployMcpComponent {
   };
 
   /**
-   * Deploys a new MCP component to the contacts surface environment, validating the component digest and setting egress posture.
+   * Initiates a share of a contact identity's data to another identity, creating an auditable share record.
    */
   export interface Params {
     readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly componentId: ActionParam.PrimitiveType<'string'>;
-
-    readonly componentName: ActionParam.PrimitiveType<'string'>;
-
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly deploymentTimestamp: ActionParam.PrimitiveType<'timestamp'>;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isDeployed: ActionParam.PrimitiveType<'boolean'>;
+    readonly isRevoked?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sharedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly sharedBy: ActionParam.PrimitiveType<'string'>;
+
+    readonly sharedWith: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace deployMcpComponent {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Deploys a new MCP component to the contacts surface environment, validating the component digest and setting egress posture.
+     * Initiates a share of a contact identity's data to another identity, creating an auditable share record.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: deployMcpComponent.Params,
+      args: shareContactIdentity.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<deployMcpComponent.Params>,
+      args: ReadonlyArray<shareContactIdentity.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Deploys a new MCP component to the contacts surface environment, validating the component digest and setting egress posture.
+ * Initiates a share of a contact identity's data to another identity, creating an auditable share record.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
- * @param {ActionParam.PrimitiveType<"string">} componentId
- * @param {ActionParam.PrimitiveType<"string">} componentName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} deploymentTimestamp
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isDeployed
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRevoked]
  * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} sharedAt
+ * @param {ActionParam.PrimitiveType<"string">} sharedBy
+ * @param {ActionParam.PrimitiveType<"string">} sharedWith
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface deployMcpComponent extends ActionDefinition<deployMcpComponent.Signatures> {
+export interface shareContactIdentity extends ActionDefinition<shareContactIdentity.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'deployMcpComponent';
-    description: 'Deploys a new MCP component to the contacts surface environment, validating the component digest and setting egress posture.';
-    displayName: 'Deploy MCP Component';
+    apiName: 'shareContactIdentity';
+    description: "Initiates a share of a contact identity's data to another identity, creating an auditable share record.";
+    displayName: 'Share Contact Identity';
     modifiedEntities: {
-      McpComponent: {
+      ContactShare: {
         created: true;
         modified: false;
       };
     };
-    parameters: deployMcpComponent.ParamsDefinition;
-    rid: 'ri.action.deploy-mcp-component';
+    parameters: shareContactIdentity.ParamsDefinition;
+    rid: 'ri.action.share-contact-identity';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'deploy-mcp-component';
+    unsanitizedApiName: 'share-contact-identity';
 
-    signatures: deployMcpComponent.Signatures;
+    signatures: shareContactIdentity.Signatures;
   };
-  apiName: 'deployMcpComponent';
+  apiName: 'shareContactIdentity';
   type: 'action';
-  unsanitizedApiName: 'deploy-mcp-component';
+  unsanitizedApiName: 'share-contact-identity';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const deployMcpComponent: deployMcpComponent = {
-  apiName: 'deployMcpComponent',
+export const shareContactIdentity: shareContactIdentity = {
+  apiName: 'shareContactIdentity',
   type: 'action',
-  unsanitizedApiName: 'deploy-mcp-component',
+  unsanitizedApiName: 'share-contact-identity',
   osdkMetadata: $osdkMetadata,
 };
